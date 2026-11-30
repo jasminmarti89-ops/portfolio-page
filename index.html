@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <!-- ?v=… is a version number: raise it after changing a file, so browsers load the new version instead of an old cached one -->
 <link rel="stylesheet" href="style.css?v=4">
-<script src="translations.js?v=1"></script>
+<script src="translations.js?v=2"></script>
 <script src="script.js?v=4"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="map.js?v=3" defer></script>
@@ -33,7 +33,7 @@
   <nav class="menu" id="menu" aria-label="Hauptmenü" data-i18n-label="menu.main_menu.label">
     <ul>
       <li><a href="#about" data-i18n="menu.about_me">Über mich</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#skills" data-i18n="menu.skills">Kompetenzen</a></li>
       <li><a href="#experience" data-i18n="menu.experience">Berufserfahrung</a></li>
       <li><a href="#education" data-i18n="menu.education_training">Aus- und Weiterbildung</a></li>
       <li><a href="#stations" data-i18n="menu.places">Stationen</a></li>
@@ -87,8 +87,8 @@
 <!-- Skills & Techstack -->
 <section class="boxes alt" id="skills">
   <div class="container">
-    <h4 class="sml_abs_title reveal">Skills</h4>
-    <h2 class="section_title reveal" data-i18n="skills.skills_tech_stack">Skills &amp; Techstack</h2>
+    <h4 class="sml_abs_title reveal" data-i18n="skills.skills">Kompetenzen</h4>
+    <h2 class="section_title reveal" data-i18n="skills.skills_tech_stack">Kompetenzen &amp; Techstack</h2>
     <div class="skills_grid">
       <div class="skill_group reveal">
         <h3 data-i18n="skills.tech_stack">Techstack</h3>
@@ -101,7 +101,7 @@
         </ul>
       </div>
       <div class="skill_group reveal">
-        <h3>Skills</h3>
+        <h3 data-i18n="skills.skills">Methoden &amp; Kompetenzen</h3>
         <ul class="chips">
           <li data-i18n="skills.requirements_analysis">Anforderungsanalyse</li>
           <li data-i18n="skills.process_modelling_bpmn">Prozessmodellierung (BPMN)</li>
@@ -128,7 +128,7 @@
           <span class="place" data-i18n="experience.transa_backpacking_ag_zurich">Transa Backpacking AG, Zürich</span>
           <ul class="tasks">
             <li data-i18n="experience.process_owner_for_integrating">Process Ownerin für die Integration von Einkauf und Warenwirtschaft in 4 neuen Filialen</li>
-            <li data-i18n="experience.project_lead_for_the">Projektleitung ERP-Systemumstellung von Microsoft Navision (NAV) zu Microsoft Business Central für die Abteilungen Einkauf, Warenwirtschaft und Logistik: Anforderungsanalyse, Prozessstandardisierung, UAT-Testing</li>
+            <li data-i18n="experience.project_lead_for_the">Projektleitung ERP-Systemumstellung von Microsoft Navision (NAV) zu Microsoft Business Central für die Abteilungen Einkauf, Warenwirtschaft und Logistik: Anforderungsanalyse, Prozessstandardisierung, Abnahmetests (UAT)</li>
             <li data-i18n="experience.developed_and_delivered_a">Schulungskonzept entwickelt und durchgeführt</li>
             <li data-i18n="experience.responsible_for_data_quality">Datenqualität und Importprozesse (EDI/DESADV) verantwortet</li>
             <li data-i18n="experience.analysed_manual_processes_identified">Manuelle Prozesse analysiert, Automatisierungspotenzial identifiziert und mittels VBA-Makros umgesetzt</li>
@@ -296,7 +296,7 @@
       <span class="num">01</span>
       <h3 data-i18n="projects.erp_migration_to_business">ERP-Umstellung auf Business Central</h3>
       <p data-i18n="projects.migration_from_microsoft_navision">Wechsel von Microsoft Navision (NAV) zu Microsoft Dynamics 365 Business Central für Einkauf, Warenwirtschaft und Logistik.</p>
-      <ul class="tile_tags"><li data-i18n="projects.requirements_analysis">Anforderungsanalyse</li><li data-i18n="projects.process_standardisation">Prozessstandardisierung</li><li data-i18n="projects.uat_testing">UAT-Testing</li></ul>
+      <ul class="tile_tags"><li data-i18n="projects.requirements_analysis">Anforderungsanalyse</li><li data-i18n="projects.process_standardisation">Prozessstandardisierung</li><li data-i18n="projects.uat_testing">Abnahmetests (UAT)</li></ul>
       <span class="more" data-i18n="projects.sub_project_lead">Teilprojektleitung</span>
       <span class="tile_icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <button type="button" class="tile_open" data-project="projekt-1" data-i18n="projects.view_details">Details ansehen &rarr;</button>
@@ -305,7 +305,7 @@
       <span class="num">02</span>
       <h3 data-i18n="projects.wms_interface_to_the">WMS-Schnittstelle zum Lagerdienstleister</h3>
       <p data-i18n="projects.connecting_our_external_logistics">Anbindung des neuen Lagerverwaltungssystems (WMS) unseres externen Lagerdienstleisters an Microsoft Business Central.</p>
-      <ul class="tile_tags"><li data-i18n="projects.process_mapping">Prozessaufnahme</li><li data-i18n="projects.bc_process_adaptation">Prozessanpassung BC</li><li data-i18n="projects.interface">Schnittstelle</li><li>Testing</li><li data-i18n="projects.training">Schulung</li></ul>
+      <ul class="tile_tags"><li data-i18n="projects.process_mapping">Prozessaufnahme</li><li data-i18n="projects.bc_process_adaptation">Prozessanpassung BC</li><li data-i18n="projects.interface">Schnittstelle</li><li data-i18n="projects.testing">Tests</li><li data-i18n="projects.training">Schulung</li></ul>
       <span class="more" data-i18n="projects.process_owner">Process Ownerin</span>
       <span class="tile_icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <button type="button" class="tile_open" data-project="projekt-2" data-i18n="projects.view_details">Details ansehen &rarr;</button>
@@ -351,7 +351,7 @@
     </ul>
     <h4 data-i18n="project.result">Ergebnis</h4>
     <p data-i18n="project.go_live_in_2024">Go-live 2024 für rund 40 Benutzer:innen in Einkauf, Warenwirtschaft und Logistik. Heute stehen bessere Tracking-Möglichkeiten, übersichtlichere Ansichten und genauere Lagerhaltungsdaten zur Verfügung – und Business Central berechnet Bestellvorschläge automatisch.</p>
-    <ul class="dlg_tags"><li data-i18n="project.requirements_analysis">Anforderungsanalyse</li><li data-i18n="project.process_standardisation">Prozessstandardisierung</li><li data-i18n="project.uat_testing">UAT-Testing</li><li>Business Central</li></ul>
+    <ul class="dlg_tags"><li data-i18n="project.requirements_analysis">Anforderungsanalyse</li><li data-i18n="project.process_standardisation">Prozessstandardisierung</li><li data-i18n="project.uat_testing">Abnahmetests (UAT)</li><li>Business Central</li></ul>
   </div>
 </dialog>
 
@@ -374,7 +374,7 @@
     </ul>
     <h4 data-i18n="project.result">Ergebnis</h4>
     <p data-i18n="project.go_live_in_2026">Go-live 2026. Das Lager scannt Wareneingänge jetzt direkt gegen die gelieferte Ware. Bisher mussten Wareneingänge komplett eröffnet und nicht gelieferte Zeilen vorgängig gelöscht werden. Gerüstet wird neu laufwegoptimiert, mit einem System, das auf die Bedürfnisse eines Lagers zugeschnitten ist statt auf den Detailhandel. Weil das WMS extern gehostet wird, braucht es keine eigene Infrastruktur vor Ort, und die laufenden Betriebskosten sinken.</p>
-    <ul class="dlg_tags"><li data-i18n="project.process_mapping">Prozessaufnahme</li><li data-i18n="project.bc_process_adaptation">Prozessanpassung BC</li><li data-i18n="project.interfaces">Schnittstellen</li><li>Testing</li><li data-i18n="project.training">Schulung</li></ul>
+    <ul class="dlg_tags"><li data-i18n="project.process_mapping">Prozessaufnahme</li><li data-i18n="project.bc_process_adaptation">Prozessanpassung BC</li><li data-i18n="project.interfaces">Schnittstellen</li><li data-i18n="project.testing">Tests</li><li data-i18n="project.training">Schulung</li></ul>
   </div>
 </dialog>
 

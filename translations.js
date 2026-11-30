@@ -11,6 +11,7 @@ window.TRANSLATIONS = {
   page: {
     "menu.main_menu.label": "Main menu",
     "menu.about_me": "About me",
+    "menu.skills": "Skills",
     "menu.experience": "Experience",
     "menu.education_training": "Education & Training",
     "menu.places": "Places",
@@ -37,6 +38,7 @@ window.TRANSLATIONS = {
     "about.e_mail": "E-mail",
 
     "skills.skills_tech_stack": "Skills & Tech Stack",
+    "skills.skills": "Skills",
     "skills.tech_stack": "Tech Stack",
     "skills.edi_desadv_azure_events": "EDI/DESADV, Azure Events (monitoring)",
     "skills.power_bi_reporting_requirements": "Power BI (reporting & requirements)",
@@ -119,6 +121,7 @@ window.TRANSLATIONS = {
     "projects.process_mapping": "Process mapping",
     "projects.bc_process_adaptation": "BC process adaptation",
     "projects.interface": "Interface",
+    "projects.testing": "Testing",
     "projects.training": "Training",
     "projects.process_owner": "Process Owner",
     "projects.clearance_sale_via_mde": "Clearance sale via MDE scanner instead of Excel list",
@@ -161,6 +164,7 @@ window.TRANSLATIONS = {
     "project.process_mapping": "Process mapping",
     "project.bc_process_adaptation": "BC process adaptation",
     "project.interfaces": "Interfaces",
+    "project.testing": "Testing",
     "project.training": "Training",
     "project.concept_implementation": "Concept & implementation",
     "project.clearance_sale_via_mde": "Clearance sale via MDE scanner instead of Excel list",
