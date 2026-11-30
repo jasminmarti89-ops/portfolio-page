@@ -78,6 +78,22 @@ document.addEventListener('DOMContentLoaded', () => {
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   });
 
+  // ---------- Project tiles wiggle once when at least half of a tile is on screen ----------
+  const tiles = [...document.querySelectorAll('.tile')];
+  // two tiles side by side (from 720px): the right one starts a little later
+  tiles.forEach((t, i) => t.style.setProperty('--i', window.innerWidth >= 720 ? i % 2 : 0));
+  const tileObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('nudge');
+      tileObserver.unobserve(entry.target);   // only once per visit
+    });
+  }, { threshold: 0.5 });
+  tiles.forEach((t) => {
+    tileObserver.observe(t);
+    t.addEventListener('animationend', () => t.classList.remove('nudge'));
+  });
+
   // ---------- Fade sections in as they enter the screen ----------
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
