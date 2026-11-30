@@ -84,7 +84,6 @@ window.TRANSLATIONS = {
     "education.2024_present": "2024 – present",
     "education.bern_university_of_applied": "Bern University of Applied Sciences, Bern",
     "education.event_manager_diploma": "Event Manager (Diploma)",
-    "education.commercial_apprenticeship_federal_vet": "Kauffrau EFZ mit Berufsmatur (Swiss commercial apprenticeship with vocational baccalaureate)",
     "education.language_stays": "Language stays",
     "education.volunteer_work_with_street": "Volunteer work with street children and Spanish lessons",
     "education.cusco_peru_spanish": "Cusco, Peru · Spanish",
