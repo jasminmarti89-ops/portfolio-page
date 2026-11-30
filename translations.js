@@ -27,8 +27,8 @@ window.TRANSLATIONS = {
 
     "about.about_me": "About me",
     "about.hi_im_jasmin": "Hi, I'm Jasmin",
-    "about.i_am_an_open": "I am an open and approachable person who enjoys working where day-to-day business and projects come together. As Process Owner for Microsoft Dynamics 365 Business Central, I have spent the past three years working at the interface between business departments, IT and external partners – exactly where requirements arise and need to be translated.",
-    "about.in_collaboration_i_value": "In collaboration, I value clarity, mutual respect and humour. When I'm not working or studying at Bern University of Applied Sciences (BFH), you'll usually find me in the mountains – with my rooftop tent or on foot.",
+    "about.i_am_an_open": "I am an open and approachable person who enjoys working where day-to-day business and projects come together. As Process Owner for Microsoft Dynamics 365 Business Central, I have spent the past three years working at the interface between business departments, IT and external partners, exactly where requirements arise and need to be translated.",
+    "about.in_collaboration_i_value": "In collaboration, I value clarity, mutual respect and humour. When I'm not working or studying at Bern University of Applied Sciences (BFH), you'll usually find me in the mountains, with my rooftop tent or on foot.",
     "about.location": "Location",
     "about.languages": "Languages",
     "about.german_native": "German (native)",
@@ -55,15 +55,14 @@ window.TRANSLATIONS = {
     "experience.experience": "Experience",
     "experience.2023_present": "2023 – present",
     "experience.process_specialist_purchasing_and": "Process Specialist, Purchasing and Merchandise Management",
-    "experience.transa_backpacking_ag_zurich": "Transa Backpacking AG, Zurich",
     "experience.process_owner_for_integrating": "Process Owner for integrating purchasing and merchandise management into 4 new stores",
-    "experience.project_lead_for_the": "Project lead for the ERP migration from Microsoft Navision (NAV) to Microsoft Business Central for the purchasing, merchandise management and logistics departments: requirements analysis, process standardisation, UAT",
+    "experience.project_lead_for_the": "Project lead for the ERP migration from Microsoft Navision (NAV) to Microsoft Business Central for the purchasing, merchandise management and logistics departments, including requirements analysis, process standardisation and user acceptance testing (UAT)",
     "experience.developed_and_delivered_a": "Developed and delivered a training concept",
     "experience.responsible_for_data_quality": "Responsible for data quality and import processes (EDI/DESADV)",
     "experience.analysed_manual_processes_identified": "Analysed manual processes, identified automation potential and implemented it with VBA macros",
     "experience.defined_requirements_for_power": "Defined requirements for Power BI reports, supported their implementation and integrated them into operational processes",
     "experience.merchandise_management_administrator": "Merchandise Management Administrator",
-    "experience.alongside_my_administrative_tasks": "Alongside my administrative tasks, I was able to develop further at Transa Backpacking in the following areas:",
+    "experience.alongside_my_administrative_tasks": "Alongside my administrative tasks, I was able to develop further at Transa Backpacking in these areas.",
     "experience.optimising_and_automating_workflows": "Optimising and automating workflows",
     "experience.navision_system_extensions_in": "Navision system extensions in collaboration with IT",
     "experience.receptionist": "Receptionist",
@@ -71,8 +70,7 @@ window.TRANSLATIONS = {
     "experience.organising_and_supporting_smooth": "Organising and supporting smooth front-desk operations",
     "experience.world_trip": "World trip",
     "experience.papua_new_guinea_new": "Papua New Guinea, New Zealand, Alaska, Canada",
-    "experience.import_export_clerk": "Import/Export Clerk",
-    "experience.inuikii_ag_zurich": "INUIKII AG, Zurich",
+    "experience.import_export_clerk": "Import/Export Coordinator",
     "experience.organisation_and_coordination_of": "Organisation and coordination of the entire flow of goods",
     "experience.full_responsibility_for_the": "Full responsibility for the entire import and export area",
     "experience.process_optimisation_and_design": "Process optimisation and design",
@@ -86,8 +84,7 @@ window.TRANSLATIONS = {
     "education.2024_present": "2024 – present",
     "education.bern_university_of_applied": "Bern University of Applied Sciences, Bern",
     "education.event_manager_diploma": "Event Manager (Diploma)",
-    "education.commercial_apprenticeship_federal_vet": "Commercial Apprenticeship (Federal VET Diploma) with Vocational Baccalaureate",
-    "education.vocational_and_further_education": "Vocational and Further Education Centre, Brugg",
+    "education.commercial_apprenticeship_federal_vet": "Kauffrau EFZ mit Berufsmatur (Swiss commercial apprenticeship with vocational baccalaureate)",
     "education.language_stays": "Language stays",
     "education.volunteer_work_with_street": "Volunteer work with street children and Spanish lessons",
     "education.cusco_peru_spanish": "Cusco, Peru · Spanish",
@@ -125,7 +122,7 @@ window.TRANSLATIONS = {
     "projects.training": "Training",
     "projects.process_owner": "Process Owner",
     "projects.clearance_sale_via_mde": "Clearance sale via MDE scanner instead of Excel list",
-    "projects.stores_scan_the_ean": "Stores scan the EAN code with the MDE device: a beep instantly shows whether the item is part of the clearance sale, and the new price is displayed. The catch: the offers are not yet active at that point – solved with a special offer name.",
+    "projects.stores_scan_the_ean": "Stores scan the EAN code with the MDE device. A beep instantly shows whether the item is part of the clearance sale, and the new price is displayed. The challenge was that the offers are not yet active at that point. I solved this with a special offer name.",
     "projects.mde_scanning": "MDE scanning",
     "projects.store_processes": "Store processes",
     "projects.concept_implementation": "Concept & implementation",
@@ -137,7 +134,7 @@ window.TRANSLATIONS = {
     "project.sub_project_lead": "Sub-project lead",
     "project.erp_migration_to_business": "ERP migration to Business Central",
     "project.background": "Background",
-    "project.microsoft_navision_nav_had": "Microsoft Navision (NAV) had reached the end of its life cycle: there were no more updates, and changes or maintenance were hardly possible any more. Transa Backpacking AG therefore migrated to Microsoft Dynamics 365 Business Central.",
+    "project.microsoft_navision_nav_had": "Microsoft Navision (NAV) had reached the end of its life cycle. There were no more updates, and changes or maintenance were hardly possible any more. Transa Backpacking AG therefore migrated to Microsoft Dynamics 365 Business Central.",
     "project.my_role": "My role",
     "project.sub_project_lead_for": "Sub-project lead for the purchasing, merchandise management and logistics departments. Overall project management was with the internal IT department.",
     "project.implementation": "Implementation",
@@ -147,7 +144,7 @@ window.TRANSLATIONS = {
     "project.delivered_training_for_purchasing": "Delivered training for purchasing and merchandise management",
     "project.created_training_documentation_for": "Created training documentation for purchasing, merchandise management and logistics",
     "project.result": "Result",
-    "project.go_live_in_2024": "Go-live in 2024 for around 40 users in purchasing, merchandise management and logistics. Today there are better tracking options, clearer views and more accurate inventory data – and Business Central calculates purchase suggestions automatically.",
+    "project.go_live_in_2024": "Go-live in 2024 for around 40 users in purchasing, merchandise management and logistics. Today there are better tracking options, clearer views and more accurate inventory data, and Business Central calculates purchase suggestions automatically.",
     "project.requirements_analysis": "Requirements analysis",
     "project.process_standardisation": "Process standardisation",
     "project.uat_testing": "UAT testing",
@@ -160,7 +157,7 @@ window.TRANSLATIONS = {
     "project.defined_and_implemented_the": "Defined and implemented the necessary enhancements for the interface together with the external IT team",
     "project.tested_the_interface": "Tested the interface",
     "project.trained_staff_on_the": "Trained staff on the new workflows",
-    "project.go_live_in_2026": "Go-live in 2026. The warehouse now scans goods receipts directly against the delivered goods – previously, goods receipts had to be opened in full and lines that were not delivered had to be deleted beforehand. Picking is now route-optimised, using a system built for the needs of a warehouse rather than for retail. Because the WMS is hosted externally, no on-site infrastructure is needed and running costs are lower.",
+    "project.go_live_in_2026": "Go-live in 2026. The warehouse now scans goods receipts directly against the delivered goods. Previously, goods receipts had to be opened in full and lines that were not delivered had to be deleted beforehand. Picking is now route-optimised, using a system built for the needs of a warehouse rather than for retail. Because the WMS is hosted externally, no on-site infrastructure is needed and running costs are lower.",
     "project.process_mapping": "Process mapping",
     "project.bc_process_adaptation": "BC process adaptation",
     "project.interfaces": "Interfaces",
@@ -168,11 +165,11 @@ window.TRANSLATIONS = {
     "project.training": "Training",
     "project.concept_implementation": "Concept & implementation",
     "project.clearance_sale_via_mde": "Clearance sale via MDE scanner instead of Excel list",
-    "project.stores_had_to_mark": "Stores had to mark down clearance items manually: look up items in an Excel list, check whether the item was part of the clearance sale at all, enter the price and print the label. This was time-consuming and error-prone.",
+    "project.stores_had_to_mark": "Stores had to mark down clearance items manually. They had to look up items in an Excel list, check whether the item was part of the clearance sale at all, enter the price and print the label. This was time-consuming and error-prone.",
     "project.solution": "Solution",
     "project.staff_now_scan_the": "Staff now scan the EAN code with the MDE device. A beep instantly shows whether there is a clearance offer for the item, and the device displays the price to mark it down to.",
     "project.the_challenge": "The challenge",
-    "project.at_the_time_of": "At the time of preparation, the offers are not yet active in the system. I solved this via the offer name: when scanning, it shows whether the item is part of the clearance sale and at what price – even though the offer itself is not yet active.",
+    "project.at_the_time_of": "At the time of preparation, the offers are not yet active in the system. I solved this via the offer name. When scanning, it shows whether the item is part of the clearance sale and at what price, even though the offer itself is not yet active.",
     "project.in_use_in_12": "In use in 12 stores. Staff no longer have to search through lists and see the correct clearance price directly on the device. This makes marking down faster and less error-prone.",
     "project.mde_scanning": "MDE scanning",
     "project.process_automation": "Process automation",
@@ -182,7 +179,7 @@ window.TRANSLATIONS = {
     "project.staff_scan_the_ean": "Staff scan the EAN code with the MDE device and enter the desired reorder point.",
     "project.the_request_appears_directly": "The request appears directly in a tile in Business Central for purchasing, showing which store wants which stock level.",
     "project.buyers_review_the_request": "Buyers review the request and approve or reject it.",
-    "project.phone_calls_are_no": "Phone calls are no longer needed. Especially at the start and end of a season and during the Christmas business, every store submits many requests – individually for each size and colour. Every request is traceable: who requested an increase and when, and who approved it. This data is also available for reporting.",
+    "project.phone_calls_are_no": "Phone calls are no longer needed. Especially at the start and end of a season and during the Christmas business, every store submits many requests, individually for each size and colour. Every request is traceable, showing who requested an increase and when, and who approved it. This data is also available for reporting.",
     "project.approval_workflow": "Approval workflow",
     "project.store_purchasing": "Store & purchasing",
 
@@ -197,7 +194,7 @@ window.TRANSLATIONS = {
 
     "contact.contact": "Contact",
     "contact.get_in_touch": "Get in touch",
-    "contact.im_open_to_new": "I'm open to new challenges – feel free to send me a message.",
+    "contact.im_open_to_new": "I'm open to new challenges. Feel free to send me a message.",
     "contact.name": "Name",
     "contact.e_mail": "E-mail",
     "contact.subject": "Subject",
@@ -205,13 +202,13 @@ window.TRANSLATIONS = {
     "contact.message": "Message",
     "contact.send_message": "Send message",
 
-    "footer.icons_by_magnific_flaticon": "Icons by Magnific – Flaticon",
+    "footer.icons_by_magnific_flaticon": "Icons by Magnific on Flaticon",
     "footer.back_to_top.label": "Back to top"
   },
 
   ui: {
     de: {
-      "meta.title": "Jasmin Marti – Portfolio",
+      "meta.title": "Jasmin Marti | Portfolio",
       "meta.description": "Portfolio und Lebenslauf von Jasmin Marti",
 
       "menu.open": "Menü öffnen",
@@ -219,7 +216,7 @@ window.TRANSLATIONS = {
 
       "lang.switch": "Switch to English",
 
-      "map.stats": "{places} Orte in {countries} Ländern – zwei Weltreisen, Sprachaufenthalte und meine Stationen in der Schweiz.",
+      "map.stats": "{places} Orte in {countries} Ländern. Zwei Weltreisen, Sprachaufenthalte und meine Stationen in der Schweiz.",
       "map.error": "Die Karte konnte nicht geladen werden. Lokal funktioniert sie nur über einen Webserver (z. B. „Live Server\" in VS Code), nicht per Doppelklick auf die Datei.",
 
       "form.nameMissing": "Bitte geben Sie Ihren Namen ein.",
@@ -236,7 +233,7 @@ window.TRANSLATIONS = {
       "form.fixErrors": "Bitte korrigieren Sie die markierten Felder."
     },
     en: {
-      "meta.title": "Jasmin Marti – Portfolio",
+      "meta.title": "Jasmin Marti | Portfolio",
       "meta.description": "Portfolio and CV of Jasmin Marti",
 
       "menu.open": "Open menu",
@@ -244,7 +241,7 @@ window.TRANSLATIONS = {
 
       "lang.switch": "Auf Deutsch wechseln",
 
-      "map.stats": "{places} places in {countries} countries – two world trips, language stays and my stops in Switzerland.",
+      "map.stats": "{places} places in {countries} countries. Two world trips, language stays and my stops in Switzerland.",
       "map.error": "The map could not be loaded. Locally it only works through a web server (e.g. \"Live Server\" in VS Code), not by double-clicking the file.",
 
       "form.nameMissing": "Please enter your name.",
