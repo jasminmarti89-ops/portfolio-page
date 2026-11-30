@@ -1,7 +1,10 @@
 /* =========================================================
    "Meine Stationen" – world map with Leaflet
-   The places are loaded from stationen.json (one object per place, in travel order).
-   Language follows the DE | EN switch (script.js sends a "langchange" event).
+   All data comes from stationen.json:
+   - groups:    colour and label of each group (world trips, work & education, language stays)
+   - countries: country names in German and English
+   - stations:  one object per place, in travel order
+   Texts come from translations.js; the language follows the DE | EN switch ("langchange" event).
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,58 +12,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const statsEl = document.getElementById('map_stats');
   if (!mapEl) return;
 
-  const COUNTRIES = {
-    ZA: ['Südafrika', 'South Africa'], NA: ['Namibia', 'Namibia'], BW: ['Botswana', 'Botswana'], ZW: ['Simbabwe', 'Zimbabwe'],
-    IN: ['Indien', 'India'], MY: ['Malaysia', 'Malaysia'], SG: ['Singapur', 'Singapore'], AU: ['Australien', 'Australia'],
-    PE: ['Peru', 'Peru'], BO: ['Bolivien', 'Bolivia'], CL: ['Chile', 'Chile'], EC: ['Ecuador', 'Ecuador'], CO: ['Kolumbien', 'Colombia'],
-    PA: ['Panama', 'Panama'], CR: ['Costa Rica', 'Costa Rica'], NI: ['Nicaragua', 'Nicaragua'], GT: ['Guatemala', 'Guatemala'],
-    BZ: ['Belize', 'Belize'], MX: ['Mexiko', 'Mexico'], CU: ['Kuba', 'Cuba'], PG: ['Papua-Neuguinea', 'Papua New Guinea'],
-    ID: ['Indonesien', 'Indonesia'], NZ: ['Neuseeland', 'New Zealand'], AR: ['Argentinien', 'Argentina'], BR: ['Brasilien', 'Brazil'],
-    US: ['USA', 'USA'], CA: ['Kanada', 'Canada'], FR: ['Frankreich', 'France'], CH: ['Schweiz', 'Switzerland']
-  };
-
-  // One colour per group; language stays get a larger rosé dot
-  const GROUPS = {
-    trip2014: { color: '#9b6b5a', de: 'Weltreise 2014–2015', en: 'World trip 2014–2015' },
-    trip2018: { color: '#5b7f95', de: 'Weltreise 2018–2019', en: 'World trip 2018–2019' },
-    home:     { color: '#292929', de: 'Arbeit & Ausbildung', en: 'Work & education' }
-  };
-  const LANGUAGE_STAY = { color: '#c0a094', de: 'Sprachaufenthalt', en: 'Language stay' };
-
-  const TEXT = {
-    de: {
-      stats: (places, countries) => `${places} Orte in ${countries} Ländern – zwei Weltreisen, Sprachaufenthalte und meine Stationen in der Schweiz.`,
-      error: 'Die Karte konnte nicht geladen werden. Lokal funktioniert sie nur über einen Webserver (z. B. „Live Server" in VS Code), nicht per Doppelklick auf die Datei.'
-    },
-    en: {
-      stats: (places, countries) => `${places} places in ${countries} countries – two world trips, language stays and my stops in Switzerland.`,
-      error: 'The map could not be loaded. Locally it only works through a web server (e.g. "Live Server" in VS Code), not by double-clicking the file.'
-    }
-  };
-
-  const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'de');
-  const idx = () => (lang() === 'en' ? 1 : 0);
+  const lang = () => (i18n.lang === 'en' ? 'en' : 'de');
   const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   let map = null;
+  let groups = {};
+  let countries = {};
   let stations = [];
   let markers = [];               // [{ marker, station }]
   const layer = { markers: null, routes: null };
   let filter = 'all';
 
+  // language stays are shown in their own colour and with their own label
+  const groupOf = (s) => groups[s.language ? 'language' : s.group];
+
   function placeName(s) {
     if (lang() === 'en' && s.name_en) return s.name_en;
-    return s.name || COUNTRIES[s.country][idx()];   // places without a name stand for the whole country
+    return s.name || countries[s.country][lang()];   // places without a name stand for the whole country
   }
 
   function popupHtml(s) {
-    const t = lang();
-    const group = s.language ? LANGUAGE_STAY[t] : GROUPS[s.group][t];
-    const note = t === 'en' ? s.note_en : s.note;
+    const note = lang() === 'en' ? s.note_en : s.note;
     return '<div class="map_pop">'
       + `<strong>${escapeHtml(placeName(s))}</strong>`
-      + (s.name ? `<span>${escapeHtml(COUNTRIES[s.country][idx()])}</span>` : '')
-      + `<em>${escapeHtml(group)}</em>`
+      + (s.name ? `<span>${escapeHtml(countries[s.country][lang()])}</span>` : '')
+      + `<em>${escapeHtml(groupOf(s)[lang()])}</em>`
       + (note ? `<p>${escapeHtml(note)}</p>` : '')
       + '</div>';
   }
@@ -92,13 +68,13 @@ document.addEventListener('DOMContentLoaded', () => {
     ['trip2014', 'trip2018'].forEach((trip) => {
       if (filter !== 'all' && filter !== trip) return;
       routePieces(stations.filter((s) => s.group === trip)).forEach((piece) => {
-        L.polyline(piece, { color: GROUPS[trip].color, weight: 1.5, opacity: 0.55, dashArray: '4 6', interactive: false }).addTo(layer.routes);
+        L.polyline(piece, { color: groups[trip].color, weight: 1.5, opacity: 0.55, dashArray: '4 6', interactive: false }).addTo(layer.routes);
       });
     });
 
     const visible = stations.filter(matches);
     visible.forEach((s) => {
-      const color = s.language ? LANGUAGE_STAY.color : GROUPS[s.group].color;
+      const color = groupOf(s).color;
       const marker = L.circleMarker([s.lat, s.lng], {
         radius: s.language ? 8 : 5,
         color: s.language ? '#292929' : '#fff',
@@ -116,14 +92,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateTexts() {
-    const countries = new Set(stations.map((s) => s.country)).size;
-    statsEl.textContent = TEXT[lang()].stats(stations.length, countries);
+    const countryCount = new Set(stations.map((s) => s.country)).size;
+    statsEl.textContent = i18n.t('map.stats', { places: stations.length, countries: countryCount });
     markers.forEach(({ marker, station }) => marker.setPopupContent(popupHtml(station)));
   }
 
   function showError() {
     mapEl.classList.add('map_error');
-    mapEl.textContent = TEXT[lang()].error;
+    mapEl.textContent = i18n.t('map.error');
   }
 
   // ---------- Filter buttons ----------
@@ -140,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('langchange', () => {
     if (map) updateTexts();
-    else if (mapEl.classList.contains('map_error')) mapEl.textContent = TEXT[lang()].error;
+    else if (mapEl.classList.contains('map_error')) mapEl.textContent = i18n.t('map.error');
   });
 
   // ---------- Load data and build the map ----------
@@ -152,7 +128,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return response.json();
     })
     .then((data) => {
-      stations = data;
+      ({ groups, countries, stations } = data);
+      // filter buttons show a dot in the colour of their markers (colour comes from the data, not the CSS)
+      document.querySelectorAll('.map_filter').forEach((btn) => {
+        const group = groups[btn.dataset.filter];
+        if (group) btn.style.setProperty('--dot', group.color);
+      });
       // scroll-wheel zoom only after a click into the map, so scrolling the page is not caught by the map
       map = L.map(mapEl, { scrollWheelZoom: false, worldCopyJump: true, minZoom: 1 });
       map.on('click focus', () => map.scrollWheelZoom.enable());

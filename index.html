@@ -12,11 +12,12 @@
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <!-- ?v=… is a version number: raise it after changing a file, so browsers load the new version instead of an old cached one -->
-<link rel="stylesheet" href="style.css?v=3">
-<script src="script.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="translations.js?v=1"></script>
+<script src="script.js?v=4"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-<script src="map.js?v=2" defer></script>
-<script src="form.js?v=2" defer></script>
+<script src="map.js?v=3" defer></script>
+<script src="form.js?v=3" defer></script>
 </head>
 <body>
 
@@ -25,20 +26,20 @@
   <a class="logo" href="#top">Jasmin Marti</a>
   <div class="header_right">
     <!-- Language switch: shows both languages, the active one is highlighted -->
-    <button class="lang_switch" id="lang_switch" type="button" aria-label="Switch to English" data-en-label="Auf Deutsch wechseln"><span data-lang="de">DE</span> | <span data-lang="en">EN</span></button>
+    <button class="lang_switch" id="lang_switch" type="button" aria-label="Switch to English"><span data-lang="de">DE</span> | <span data-lang="en">EN</span></button>
     <button class="menu_btn" id="menu_btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span></button>
   </div>
 
-  <nav class="menu" id="menu" aria-label="Hauptmenü" data-en-label="Main menu">
+  <nav class="menu" id="menu" aria-label="Hauptmenü" data-i18n-label="menu.main_menu.label">
     <ul>
-      <li><a href="#about" data-en="About me">Über mich</a></li>
+      <li><a href="#about" data-i18n="menu.about_me">Über mich</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience" data-en="Experience">Berufserfahrung</a></li>
-      <li><a href="#education" data-en="Education &amp; Training">Aus- und Weiterbildung</a></li>
-      <li><a href="#stations" data-en="Places">Stationen</a></li>
-      <li><a href="#projects" data-en="Projects">Projekte</a></li>
-      <li><a href="#hobbies" data-en="Hobbies">Hobbys</a></li>
-      <li><a href="#contact" data-en="Contact">Kontakt</a></li>
+      <li><a href="#experience" data-i18n="menu.experience">Berufserfahrung</a></li>
+      <li><a href="#education" data-i18n="menu.education_training">Aus- und Weiterbildung</a></li>
+      <li><a href="#stations" data-i18n="menu.places">Stationen</a></li>
+      <li><a href="#projects" data-i18n="menu.projects">Projekte</a></li>
+      <li><a href="#hobbies" data-i18n="menu.hobbies">Hobbys</a></li>
+      <li><a href="#contact" data-i18n="menu.contact">Kontakt</a></li>
     </ul>
   </nav>
 </header>
@@ -48,15 +49,15 @@
 <!-- Intro -->
 <section class="intro" id="top">
   <div class="intro_inner">
-    <div class="portrait"><img src="portrait.jpg" alt="Illustriertes Porträt von Jasmin Marti" data-en-alt="Illustrated portrait of Jasmin Marti" width="740" height="830"></div>
+    <div class="portrait"><img src="portrait.jpg" alt="Illustriertes Porträt von Jasmin Marti" data-i18n-alt="intro.illustrated_portrait_of_jasmin.alt" width="740" height="830"></div>
     <div class="intro_text">
       <span class="intro_label">Portfolio</span>
       <h1 class="great_title">Jasmin Marti</h1>
-      <span class="great_subtitle" data-en="Application Manager">Application Managerin</span>
-      <div class="btns"><a href="#experience" class="btn btn-light" data-en="CV">Lebenslauf</a><a href="#contact" class="btn btn-light" data-en="Contact">Kontakt</a></div>
+      <span class="great_subtitle" data-i18n="intro.application_manager">Application Managerin</span>
+      <div class="btns"><a href="#experience" class="btn btn-light" data-i18n="intro.cv">Lebenslauf</a><a href="#contact" class="btn btn-light" data-i18n="intro.contact">Kontakt</a></div>
     </div>
   </div>
-  <a href="#about" class="down_block" aria-label="Nach unten scrollen" data-en-label="Scroll down">
+  <a href="#about" class="down_block" aria-label="Nach unten scrollen" data-i18n-label="intro.scroll_down.label">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </a>
 </section>
@@ -65,19 +66,19 @@
 <section class="boxes" id="about">
   <div class="container">
     <div class="reveal">
-      <h4 class="sml_abs_title" data-en="About me">Über mich</h4>
-      <h2 class="section_title" data-en="Hi, I'm Jasmin">Hallo, ich bin Jasmin</h2>
+      <h4 class="sml_abs_title" data-i18n="about.about_me">Über mich</h4>
+      <h2 class="section_title" data-i18n="about.hi_im_jasmin">Hallo, ich bin Jasmin</h2>
     </div>
     <!-- title above both columns, so the facts start at the same height as the text -->
     <div class="two_cols">
     <div class="reveal">
-      <p data-en="I am an open and approachable person who enjoys working where day-to-day business and projects come together. As Process Owner for Microsoft Dynamics 365 Business Central, I have spent the past three years working at the interface between business departments, IT and external partners – exactly where requirements arise and need to be translated.">Ich bin eine offene und zugängliche Person und arbeite gerne dort, wo Tagesgeschäft und Projekte zusammenkommen. Als Process Owner für Microsoft Dynamics 365 Business Central arbeite ich seit drei Jahren an der Schnittstelle zwischen Fachbereichen, IT und externen Partnern – genau dort, wo Anforderungen entstehen und übersetzt werden müssen.</p>
-      <p data-en="In collaboration, I value clarity, mutual respect and humour. When I'm not working or studying at Bern University of Applied Sciences (BFH), you'll usually find me in the mountains – with my rooftop tent or on foot.">In der Zusammenarbeit sind mir Klarheit, gegenseitiger Respekt und Humor wichtig. Wenn ich nicht arbeite oder an der Berner Fachhochschule (BFH) studiere, bin ich meistens in den Bergen unterwegs – mit meinem Dachzelt oder zu Fuss.</p>
+      <p data-i18n="about.i_am_an_open">Ich bin eine offene und zugängliche Person und arbeite gerne dort, wo Tagesgeschäft und Projekte zusammenkommen. Als Process Owner für Microsoft Dynamics 365 Business Central arbeite ich seit drei Jahren an der Schnittstelle zwischen Fachbereichen, IT und externen Partnern – genau dort, wo Anforderungen entstehen und übersetzt werden müssen.</p>
+      <p data-i18n="about.in_collaboration_i_value">In der Zusammenarbeit sind mir Klarheit, gegenseitiger Respekt und Humor wichtig. Wenn ich nicht arbeite oder an der Berner Fachhochschule (BFH) studiere, bin ich meistens in den Bergen unterwegs – mit meinem Dachzelt oder zu Fuss.</p>
     </div>
     <ul class="facts reveal">
-      <li><span data-en="Location">Wohnort</span><span>Bern</span></li>
-      <li><span data-en="Languages">Sprachen</span><span><span data-en="German (native)">Deutsch (Muttersprache)</span><br><span data-en="English (fluent)">Englisch (fliessend)</span><br><span data-en="French (fluent)">Französisch (fliessend)</span><br><span data-en="Spanish (basic)">Spanisch (Grundkenntnisse)</span></span></li>
-      <li><span data-en="E-mail">E-Mail</span><span><a href="mailto:jasmin.marti89@gmail.com">jasmin.marti89@gmail.com</a></span></li>
+      <li><span data-i18n="about.location">Wohnort</span><span>Bern</span></li>
+      <li><span data-i18n="about.languages">Sprachen</span><span><span data-i18n="about.german_native">Deutsch (Muttersprache)</span><br><span data-i18n="about.english_fluent">Englisch (fliessend)</span><br><span data-i18n="about.french_fluent">Französisch (fliessend)</span><br><span data-i18n="about.spanish_basic">Spanisch (Grundkenntnisse)</span></span></li>
+      <li><span data-i18n="about.e_mail">E-Mail</span><span><a href="mailto:jasmin.marti89@gmail.com">jasmin.marti89@gmail.com</a></span></li>
     </ul>
     </div>
   </div>
@@ -87,27 +88,27 @@
 <section class="boxes alt" id="skills">
   <div class="container">
     <h4 class="sml_abs_title reveal">Skills</h4>
-    <h2 class="section_title reveal" data-en="Skills &amp; Tech Stack">Skills &amp; Techstack</h2>
+    <h2 class="section_title reveal" data-i18n="skills.skills_tech_stack">Skills &amp; Techstack</h2>
     <div class="skills_grid">
       <div class="skill_group reveal">
-        <h3 data-en="Tech Stack">Techstack</h3>
+        <h3 data-i18n="skills.tech_stack">Techstack</h3>
         <ul class="chips">
           <li>Microsoft Dynamics 365 Business Central</li>
-          <li data-en="EDI/DESADV, Azure Events (monitoring)">EDI/DESADV, Azure Events (Monitoring)</li>
-          <li data-en="Power BI (reporting &amp; requirements)">Power BI (Auswertungen &amp; Anforderungen)</li>
-          <li data-en="Excel/VBA programming">Excel/VBA-Programmierung</li>
-          <li data-en="SQL, Python (studies)">SQL, Python (Studium)</li>
+          <li data-i18n="skills.edi_desadv_azure_events">EDI/DESADV, Azure Events (Monitoring)</li>
+          <li data-i18n="skills.power_bi_reporting_requirements">Power BI (Auswertungen &amp; Anforderungen)</li>
+          <li data-i18n="skills.excel_vba_programming">Excel/VBA-Programmierung</li>
+          <li data-i18n="skills.sql_python_studies">SQL, Python (Studium)</li>
         </ul>
       </div>
       <div class="skill_group reveal">
         <h3>Skills</h3>
         <ul class="chips">
-          <li data-en="Requirements analysis">Anforderungsanalyse</li>
-          <li data-en="Process modelling (BPMN)">Prozessmodellierung (BPMN)</li>
-          <li data-en="Process optimisation &amp; documentation">Prozessoptimierung &amp; Dokumentation</li>
-          <li data-en="User acceptance testing (UAT)">Abnahmetests (UAT)</li>
-          <li data-en="Training design &amp; delivery">Schulungskonzeption &amp;&nbsp;&#8209;durchführung</li>
-          <li data-en="Project &amp; sub-project management">Projekt- und Teilprojektleitung</li>
+          <li data-i18n="skills.requirements_analysis">Anforderungsanalyse</li>
+          <li data-i18n="skills.process_modelling_bpmn">Prozessmodellierung (BPMN)</li>
+          <li data-i18n="skills.process_optimisation_documentation">Prozessoptimierung &amp; Dokumentation</li>
+          <li data-i18n="skills.user_acceptance_testing_uat">Abnahmetests (UAT)</li>
+          <li data-i18n="skills.training_design_delivery">Schulungskonzeption &amp;&nbsp;&#8209;durchführung</li>
+          <li data-i18n="skills.project_sub_project_management">Projekt- und Teilprojektleitung</li>
         </ul>
       </div>
     </div>
@@ -117,78 +118,78 @@
 <!-- Experience -->
 <section class="boxes" id="experience">
   <div class="container">
-    <h4 class="sml_abs_title reveal" data-en="CV">Lebenslauf</h4>
-    <h2 class="section_title reveal" data-en="Experience">Berufserfahrung</h2>
+    <h4 class="sml_abs_title reveal" data-i18n="experience.cv">Lebenslauf</h4>
+    <h2 class="section_title reveal" data-i18n="experience.experience">Berufserfahrung</h2>
     <ul class="timeline">
       <li class="reveal">
-        <span class="date" data-en="2023 – present">2023 – heute</span>
+        <span class="date" data-i18n="experience.2023_present">2023 – heute</span>
         <div>
-          <h3 data-en="Process Specialist, Purchasing and Merchandise Management">Fachspezialistin Prozesse Einkauf und Warenwirtschaft</h3>
-          <span class="place" data-en="Transa Backpacking AG, Zurich">Transa Backpacking AG, Zürich</span>
+          <h3 data-i18n="experience.process_specialist_purchasing_and">Fachspezialistin Prozesse Einkauf und Warenwirtschaft</h3>
+          <span class="place" data-i18n="experience.transa_backpacking_ag_zurich">Transa Backpacking AG, Zürich</span>
           <ul class="tasks">
-            <li data-en="Process Owner for integrating purchasing and merchandise management into 4 new stores">Process Ownerin für die Integration von Einkauf und Warenwirtschaft in 4 neuen Filialen</li>
-            <li data-en="Project lead for the ERP migration from Microsoft Navision (NAV) to Microsoft Business Central for the purchasing, merchandise management and logistics departments: requirements analysis, process standardisation, UAT">Projektleitung ERP-Systemumstellung von Microsoft Navision (NAV) zu Microsoft Business Central für die Abteilungen Einkauf, Warenwirtschaft und Logistik: Anforderungsanalyse, Prozessstandardisierung, UAT-Testing</li>
-            <li data-en="Developed and delivered a training concept">Schulungskonzept entwickelt und durchgeführt</li>
-            <li data-en="Responsible for data quality and import processes (EDI/DESADV)">Datenqualität und Importprozesse (EDI/DESADV) verantwortet</li>
-            <li data-en="Analysed manual processes, identified automation potential and implemented it with VBA macros">Manuelle Prozesse analysiert, Automatisierungspotenzial identifiziert und mittels VBA-Makros umgesetzt</li>
-            <li data-en="Defined requirements for Power BI reports, supported their implementation and integrated them into operational processes">Anforderungen für Power BI Reports definiert, Umsetzung der Reports begleitet und in operative Prozesse integriert</li>
+            <li data-i18n="experience.process_owner_for_integrating">Process Ownerin für die Integration von Einkauf und Warenwirtschaft in 4 neuen Filialen</li>
+            <li data-i18n="experience.project_lead_for_the">Projektleitung ERP-Systemumstellung von Microsoft Navision (NAV) zu Microsoft Business Central für die Abteilungen Einkauf, Warenwirtschaft und Logistik: Anforderungsanalyse, Prozessstandardisierung, UAT-Testing</li>
+            <li data-i18n="experience.developed_and_delivered_a">Schulungskonzept entwickelt und durchgeführt</li>
+            <li data-i18n="experience.responsible_for_data_quality">Datenqualität und Importprozesse (EDI/DESADV) verantwortet</li>
+            <li data-i18n="experience.analysed_manual_processes_identified">Manuelle Prozesse analysiert, Automatisierungspotenzial identifiziert und mittels VBA-Makros umgesetzt</li>
+            <li data-i18n="experience.defined_requirements_for_power">Anforderungen für Power BI Reports definiert, Umsetzung der Reports begleitet und in operative Prozesse integriert</li>
           </ul>
         </div>
       </li>
       <li class="reveal">
         <span class="date">2020 – 2023</span>
         <div>
-          <h3 data-en="Merchandise Management Administrator">Sachbearbeiterin Warenwirtschaft</h3>
-          <span class="place" data-en="Transa Backpacking AG, Zurich">Transa Backpacking AG, Zürich</span>
-          <p data-en="Alongside my administrative tasks, I was able to develop further at Transa Backpacking in the following areas:">Neben den Sachbearbeitungsaufgaben konnte ich mich bei Transa Backpacking in folgenden Bereichen weiterentwickeln:</p>
+          <h3 data-i18n="experience.merchandise_management_administrator">Sachbearbeiterin Warenwirtschaft</h3>
+          <span class="place" data-i18n="experience.transa_backpacking_ag_zurich">Transa Backpacking AG, Zürich</span>
+          <p data-i18n="experience.alongside_my_administrative_tasks">Neben den Sachbearbeitungsaufgaben konnte ich mich bei Transa Backpacking in folgenden Bereichen weiterentwickeln:</p>
           <ul class="tasks">
-            <li data-en="Optimising and automating workflows">Optimierung und Automatisierung der Arbeitsabläufe</li>
-            <li data-en="Navision system extensions in collaboration with IT">Navision-Systemerweiterungen in Zusammenarbeit mit der IT</li>
+            <li data-i18n="experience.optimising_and_automating_workflows">Optimierung und Automatisierung der Arbeitsabläufe</li>
+            <li data-i18n="experience.navision_system_extensions_in">Navision-Systemerweiterungen in Zusammenarbeit mit der IT</li>
           </ul>
         </div>
       </li>
       <li class="reveal">
         <span class="date">2019 – 2020</span>
         <div>
-          <h3 data-en="Receptionist">Empfangsmitarbeiterin</h3>
+          <h3 data-i18n="experience.receptionist">Empfangsmitarbeiterin</h3>
           <span class="place">Hotel Excelsior, Arosa</span>
-          <p data-en="After my world trip, I took on a seasonal position in Arosa. Looking after guests from many different countries was a real pleasure.">Nach meiner Weltreise habe ich in Arosa eine Saisonstelle angetreten. Gäste aus verschiedenen Ländern zu betreuen, hat mir viel Freude bereitet.</p>
+          <p data-i18n="experience.after_my_world_trip">Nach meiner Weltreise habe ich in Arosa eine Saisonstelle angetreten. Gäste aus verschiedenen Ländern zu betreuen, hat mir viel Freude bereitet.</p>
           <ul class="tasks">
-            <li data-en="Organising and supporting smooth front-desk operations">Organisation und Unterstützung eines reibungslosen Ablaufs am Empfang</li>
+            <li data-i18n="experience.organising_and_supporting_smooth">Organisation und Unterstützung eines reibungslosen Ablaufs am Empfang</li>
           </ul>
         </div>
       </li>
       <li class="reveal">
         <span class="date">2018 – 2019</span>
         <div>
-          <h3 data-en="World trip">Weltreise</h3>
-          <span class="place" data-en="Papua New Guinea, New Zealand, Alaska, Canada">Papua-Neuguinea, Neuseeland, Alaska, Kanada</span>
+          <h3 data-i18n="experience.world_trip">Weltreise</h3>
+          <span class="place" data-i18n="experience.papua_new_guinea_new">Papua-Neuguinea, Neuseeland, Alaska, Kanada</span>
         </div>
       </li>
       <li class="reveal">
         <span class="date">2015 – 2018</span>
         <div>
-          <h3 data-en="Import/Export Clerk">Kauffrau Import/Export</h3>
-          <span class="place" data-en="INUIKII AG, Zurich">INUIKII AG, Zürich</span>
+          <h3 data-i18n="experience.import_export_clerk">Kauffrau Import/Export</h3>
+          <span class="place" data-i18n="experience.inuikii_ag_zurich">INUIKII AG, Zürich</span>
           <ul class="tasks">
-            <li data-en="Organisation and coordination of the entire flow of goods">Organisation und Koordination des gesamten Warenprozesses</li>
-            <li data-en="Full responsibility for the entire import and export area">Volle Verantwortung für den kompletten Bereich Import und Export</li>
-            <li data-en="Process optimisation and design">Prozessoptimierung und -gestaltung</li>
+            <li data-i18n="experience.organisation_and_coordination_of">Organisation und Koordination des gesamten Warenprozesses</li>
+            <li data-i18n="experience.full_responsibility_for_the">Volle Verantwortung für den kompletten Bereich Import und Export</li>
+            <li data-i18n="experience.process_optimisation_and_design">Prozessoptimierung und -gestaltung</li>
           </ul>
         </div>
       </li>
       <li class="reveal">
         <span class="date">2014 – 2015</span>
         <div>
-          <h3 data-en="World trip">Weltreise</h3>
-          <span class="place" data-en="Africa, India, Borneo, Australia, South America, Central America">Afrika, Indien, Borneo, Australien, Südamerika, Mittelamerika</span>
-          <p><span data-en="Including language stays in Cape Town, Goa and Cusco (see">Mit Sprachaufenthalten in Kapstadt, Goa und Cusco (siehe</span> <a href="#education" data-en="Education &amp; Training">Aus- und Weiterbildung</a>).</p>
+          <h3 data-i18n="experience.world_trip">Weltreise</h3>
+          <span class="place" data-i18n="experience.africa_india_borneo_australia">Afrika, Indien, Borneo, Australien, Südamerika, Mittelamerika</span>
+          <p><span data-i18n="experience.including_language_stays_in">Mit Sprachaufenthalten in Kapstadt, Goa und Cusco (siehe</span> <a href="#education" data-i18n="experience.education_training">Aus- und Weiterbildung</a>).</p>
         </div>
       </li>
       <li class="reveal">
         <span class="date">2009 – 2013</span>
         <div>
-          <h3 data-en="Executive Assistant">Geschäftsleitungs-Assistentin</h3>
+          <h3 data-i18n="experience.executive_assistant">Geschäftsleitungs-Assistentin</h3>
           <span class="place">Heizteam Savaris AG, Brugg</span>
         </div>
       </li>
@@ -199,14 +200,14 @@
 <!-- Education -->
 <section class="boxes alt" id="education">
   <div class="container">
-    <h4 class="sml_abs_title reveal" data-en="CV">Lebenslauf</h4>
-    <h2 class="section_title reveal" data-en="Education &amp; Training">Aus- und Weiterbildung</h2>
+    <h4 class="sml_abs_title reveal" data-i18n="education.cv">Lebenslauf</h4>
+    <h2 class="section_title reveal" data-i18n="education.education_training">Aus- und Weiterbildung</h2>
     <ul class="timeline">
       <li class="reveal">
-        <span class="date" data-en="2024 – present">2024 – heute</span>
+        <span class="date" data-i18n="education.2024_present">2024 – heute</span>
         <div>
           <h3>Bachelor Digital Business &amp; AI</h3>
-          <span class="place" data-en="Bern University of Applied Sciences, Bern">Berner Fachhochschule, Bern</span>
+          <span class="place" data-i18n="education.bern_university_of_applied">Berner Fachhochschule, Bern</span>
         </div>
       </li>
       <li class="reveal">
@@ -219,47 +220,47 @@
       <li class="reveal">
         <span class="date">04.2012 – 12.2012</span>
         <div>
-          <h3 data-en="Event Manager (Diploma)">Dipl. Eventmanager</h3>
+          <h3 data-i18n="education.event_manager_diploma">Dipl. Eventmanager</h3>
           <span class="place">Baden</span>
         </div>
       </li>
       <li class="reveal">
         <span class="date">2006 – 2009</span>
         <div>
-          <h3 data-en="Commercial Apprenticeship (Federal VET Diploma) with Vocational Baccalaureate">Kauffrau EFZ mit Berufsmatur</h3>
-          <span class="place" data-en="Vocational and Further Education Centre, Brugg">Berufs- und Weiterbildungszentrum, Brugg</span>
+          <h3 data-i18n="education.commercial_apprenticeship_federal_vet">Kauffrau EFZ mit Berufsmatur</h3>
+          <span class="place" data-i18n="education.vocational_and_further_education">Berufs- und Weiterbildungszentrum, Brugg</span>
         </div>
       </li>
     </ul>
 
-    <h3 class="timeline_sub reveal" data-en="Language stays">Sprachaufenthalte</h3>
+    <h3 class="timeline_sub reveal" data-i18n="education.language_stays">Sprachaufenthalte</h3>
     <ul class="timeline">
       <li class="reveal">
         <span class="date">09.2014 – 10.2014</span>
         <div>
-          <h3 data-en="Volunteer work with street children and Spanish lessons">Volontärarbeit mit Strassenkindern und Spanischunterricht</h3>
-          <span class="place" data-en="Cusco, Peru · Spanish">Cusco, Peru · Spanisch</span>
+          <h3 data-i18n="education.volunteer_work_with_street">Volontärarbeit mit Strassenkindern und Spanischunterricht</h3>
+          <span class="place" data-i18n="education.cusco_peru_spanish">Cusco, Peru · Spanisch</span>
         </div>
       </li>
       <li class="reveal">
         <span class="date">04.2014 – 06.2014</span>
         <div>
           <h3>Students Coordinator, Incredible English School</h3>
-          <span class="place" data-en="Goa, India · English">Goa, Indien · Englisch</span>
+          <span class="place" data-i18n="education.goa_india_english">Goa, Indien · Englisch</span>
         </div>
       </li>
       <li class="reveal">
         <span class="date">02.2014</span>
         <div>
-          <h3 data-en="Language stay">Sprachaufenthalt</h3>
-          <span class="place" data-en="Cape Town, South Africa · English">Kapstadt, Südafrika · Englisch</span>
+          <h3 data-i18n="education.language_stay">Sprachaufenthalt</h3>
+          <span class="place" data-i18n="education.cape_town_south_africa">Kapstadt, Südafrika · Englisch</span>
         </div>
       </li>
       <li class="reveal">
         <span class="date">08.2005 – 08.2006</span>
         <div>
-          <h3 data-en="Au pair">Au-pair</h3>
-          <span class="place" data-en="Lavey-Village, Switzerland · French">Lavey-Village, Schweiz · Französisch</span>
+          <h3 data-i18n="education.au_pair">Au-pair</h3>
+          <span class="place" data-i18n="education.lavey_village_switzerland_french">Lavey-Village, Schweiz · Französisch</span>
         </div>
       </li>
     </ul>
@@ -269,18 +270,18 @@
 <!-- Stations map (Leaflet, data from stationen.json, logic in map.js) -->
 <section class="boxes" id="stations">
   <div class="container">
-    <h4 class="sml_abs_title reveal" data-en="On the road">Unterwegs</h4>
-    <h2 class="section_title reveal" data-en="Places I've been">Meine Stationen</h2>
+    <h4 class="sml_abs_title reveal" data-i18n="stations.on_the_road">Unterwegs</h4>
+    <h2 class="section_title reveal" data-i18n="stations.places_ive_been">Meine Stationen</h2>
     <p class="map_stats reveal" id="map_stats"></p>
-    <div class="map_filters reveal" role="group" aria-label="Kartenfilter" data-en-label="Map filter">
-      <button type="button" class="map_filter active" data-filter="all" aria-pressed="true" data-en="All">Alle</button>
-      <button type="button" class="map_filter" data-filter="trip2014" aria-pressed="false" data-en="World trip 2014–2015">Weltreise 2014–2015</button>
-      <button type="button" class="map_filter" data-filter="trip2018" aria-pressed="false" data-en="World trip 2018–2019">Weltreise 2018–2019</button>
-      <button type="button" class="map_filter" data-filter="language" aria-pressed="false" data-en="Language stays">Sprachaufenthalte</button>
-      <button type="button" class="map_filter" data-filter="home" aria-pressed="false" data-en="Work &amp; education">Arbeit &amp; Ausbildung</button>
+    <div class="map_filters reveal" role="group" aria-label="Kartenfilter" data-i18n-label="stations.map_filter.label">
+      <button type="button" class="map_filter active" data-filter="all" aria-pressed="true" data-i18n="stations.all">Alle</button>
+      <button type="button" class="map_filter" data-filter="trip2014" aria-pressed="false" data-i18n="stations.world_trip_2014_2015">Weltreise 2014–2015</button>
+      <button type="button" class="map_filter" data-filter="trip2018" aria-pressed="false" data-i18n="stations.world_trip_2018_2019">Weltreise 2018–2019</button>
+      <button type="button" class="map_filter" data-filter="language" aria-pressed="false" data-i18n="stations.language_stays">Sprachaufenthalte</button>
+      <button type="button" class="map_filter" data-filter="home" aria-pressed="false" data-i18n="stations.work_education">Arbeit &amp; Ausbildung</button>
     </div>
-    <div class="map reveal" id="map" role="region" aria-label="Weltkarte mit meinen Stationen" data-en-label="World map with the places I've been"></div>
-    <p class="map_hint" data-en="Click a dot for details. Click into the map to zoom with the mouse wheel.">Klicke auf einen Punkt für Details. Zum Zoomen mit dem Mausrad in die Karte klicken.</p>
+    <div class="map reveal" id="map" role="region" aria-label="Weltkarte mit meinen Stationen" data-i18n-label="stations.world_map_with_the.label"></div>
+    <p class="map_hint" data-i18n="stations.click_a_dot_for">Klicke auf einen Punkt für Details. Zum Zoomen mit dem Mausrad in die Karte klicken.</p>
   </div>
 </section>
 
@@ -288,140 +289,140 @@
 <section class="boxes alt" id="projects">
   <div class="container">
     <h4 class="sml_abs_title reveal">Portfolio</h4>
-    <h2 class="section_title reveal" data-en="Projects">Projekte</h2>
+    <h2 class="section_title reveal" data-i18n="projects.projects">Projekte</h2>
   </div>
   <div class="container tiles reveal">
     <article class="tile">
       <span class="num">01</span>
-      <h3 data-en="ERP migration to Business Central">ERP-Umstellung auf Business Central</h3>
-      <p data-en="Migration from Microsoft Navision (NAV) to Microsoft Dynamics 365 Business Central for purchasing, merchandise management and logistics.">Wechsel von Microsoft Navision (NAV) zu Microsoft Dynamics 365 Business Central für Einkauf, Warenwirtschaft und Logistik.</p>
-      <ul class="tile_tags"><li data-en="Requirements analysis">Anforderungsanalyse</li><li data-en="Process standardisation">Prozessstandardisierung</li><li data-en="UAT testing">UAT-Testing</li></ul>
-      <span class="more" data-en="Sub-project lead">Teilprojektleitung</span>
+      <h3 data-i18n="projects.erp_migration_to_business">ERP-Umstellung auf Business Central</h3>
+      <p data-i18n="projects.migration_from_microsoft_navision">Wechsel von Microsoft Navision (NAV) zu Microsoft Dynamics 365 Business Central für Einkauf, Warenwirtschaft und Logistik.</p>
+      <ul class="tile_tags"><li data-i18n="projects.requirements_analysis">Anforderungsanalyse</li><li data-i18n="projects.process_standardisation">Prozessstandardisierung</li><li data-i18n="projects.uat_testing">UAT-Testing</li></ul>
+      <span class="more" data-i18n="projects.sub_project_lead">Teilprojektleitung</span>
       <span class="tile_icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-      <button type="button" class="tile_open" data-project="projekt-1" data-en="View details →">Details ansehen &rarr;</button>
+      <button type="button" class="tile_open" data-project="projekt-1" data-i18n="projects.view_details">Details ansehen &rarr;</button>
     </article>
     <article class="tile">
       <span class="num">02</span>
-      <h3 data-en="WMS interface to the logistics provider">WMS-Schnittstelle zum Lagerdienstleister</h3>
-      <p data-en="Connecting our external logistics provider's new warehouse management system (WMS) to Microsoft Business Central.">Anbindung des neuen Lagerverwaltungssystems (WMS) unseres externen Lagerdienstleisters an Microsoft Business Central.</p>
-      <ul class="tile_tags"><li data-en="Process mapping">Prozessaufnahme</li><li data-en="BC process adaptation">Prozessanpassung BC</li><li data-en="Interface">Schnittstelle</li><li>Testing</li><li data-en="Training">Schulung</li></ul>
-      <span class="more" data-en="Process Owner">Process Ownerin</span>
+      <h3 data-i18n="projects.wms_interface_to_the">WMS-Schnittstelle zum Lagerdienstleister</h3>
+      <p data-i18n="projects.connecting_our_external_logistics">Anbindung des neuen Lagerverwaltungssystems (WMS) unseres externen Lagerdienstleisters an Microsoft Business Central.</p>
+      <ul class="tile_tags"><li data-i18n="projects.process_mapping">Prozessaufnahme</li><li data-i18n="projects.bc_process_adaptation">Prozessanpassung BC</li><li data-i18n="projects.interface">Schnittstelle</li><li>Testing</li><li data-i18n="projects.training">Schulung</li></ul>
+      <span class="more" data-i18n="projects.process_owner">Process Ownerin</span>
       <span class="tile_icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-      <button type="button" class="tile_open" data-project="projekt-2" data-en="View details →">Details ansehen &rarr;</button>
+      <button type="button" class="tile_open" data-project="projekt-2" data-i18n="projects.view_details">Details ansehen &rarr;</button>
     </article>
     <article class="tile">
       <span class="num">03</span>
-      <h3 data-en="Clearance sale via MDE scanner instead of Excel list">Ausverkauf per MDE Scan-Gerät statt Excel-Liste</h3>
-      <p data-en="Stores scan the EAN code with the MDE device: a beep instantly shows whether the item is part of the clearance sale, and the new price is displayed. The catch: the offers are not yet active at that point – solved with a special offer name.">Filialen scannen den EAN-Code mit dem MDE-Gerät: Ein Signalton zeigt sofort, ob der Artikel in den Ausverkauf kommt, und der neue Preis wird angezeigt. Knackpunkt: Die Angebote sind zu diesem Zeitpunkt noch nicht aktiv – gelöst über eine spezielle Angebotsbezeichnung.</p>
-      <ul class="tile_tags"><li data-en="MDE scanning">MDE-Scanning</li><li>Business Central</li><li data-en="Store processes">Filialprozesse</li></ul>
-      <span class="more" data-en="Concept &amp; implementation">Konzept &amp; Umsetzung</span>
+      <h3 data-i18n="projects.clearance_sale_via_mde">Ausverkauf per MDE Scan-Gerät statt Excel-Liste</h3>
+      <p data-i18n="projects.stores_scan_the_ean">Filialen scannen den EAN-Code mit dem MDE-Gerät: Ein Signalton zeigt sofort, ob der Artikel in den Ausverkauf kommt, und der neue Preis wird angezeigt. Knackpunkt: Die Angebote sind zu diesem Zeitpunkt noch nicht aktiv – gelöst über eine spezielle Angebotsbezeichnung.</p>
+      <ul class="tile_tags"><li data-i18n="projects.mde_scanning">MDE-Scanning</li><li>Business Central</li><li data-i18n="projects.store_processes">Filialprozesse</li></ul>
+      <span class="more" data-i18n="projects.concept_implementation">Konzept &amp; Umsetzung</span>
       <span class="tile_icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-      <button type="button" class="tile_open" data-project="projekt-3" data-en="View details →">Details ansehen &rarr;</button>
+      <button type="button" class="tile_open" data-project="projekt-3" data-i18n="projects.view_details">Details ansehen &rarr;</button>
     </article>
     <article class="tile">
       <span class="num">04</span>
-      <h3 data-en="Requesting reorder points via MDE scanner">Meldebestände per MDE Scan-Gerät anfragen</h3>
-      <p data-en="Instead of calling, store staff scan the EAN code with the MDE device and enter the desired reorder point. Purchasing sees the requests directly in a tile in Business Central and approves or rejects them.">Statt anzurufen, scannen Filialmitarbeitende den EAN-Code mit dem MDE-Gerät und geben den gewünschten Meldebestand ein. Der Einkauf sieht die Anfragen direkt in seiner Kachel in Business Central und gibt sie frei oder lehnt sie ab.</p>
-      <ul class="tile_tags"><li data-en="MDE scanning">MDE-Scanning</li><li data-en="Approval workflow">Freigabe-Workflow</li><li>Business Central</li></ul>
-      <span class="more" data-en="Concept &amp; implementation">Konzept &amp; Umsetzung</span>
+      <h3 data-i18n="projects.requesting_reorder_points_via">Meldebestände per MDE Scan-Gerät anfragen</h3>
+      <p data-i18n="projects.instead_of_calling_store">Statt anzurufen, scannen Filialmitarbeitende den EAN-Code mit dem MDE-Gerät und geben den gewünschten Meldebestand ein. Der Einkauf sieht die Anfragen direkt in seiner Kachel in Business Central und gibt sie frei oder lehnt sie ab.</p>
+      <ul class="tile_tags"><li data-i18n="projects.mde_scanning">MDE-Scanning</li><li data-i18n="projects.approval_workflow">Freigabe-Workflow</li><li>Business Central</li></ul>
+      <span class="more" data-i18n="projects.concept_implementation">Konzept &amp; Umsetzung</span>
       <span class="tile_icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-      <button type="button" class="tile_open" data-project="projekt-4" data-en="View details →">Details ansehen &rarr;</button>
+      <button type="button" class="tile_open" data-project="projekt-4" data-i18n="projects.view_details">Details ansehen &rarr;</button>
     </article>
   </div>
 </section>
 
 <!-- Project details (opened by the "Details ansehen" buttons in the tiles) -->
 <dialog class="project_dialog" id="projekt-1" aria-labelledby="projekt-1-title">
-  <button type="button" class="dlg_close" aria-label="Schliessen" data-en-label="Close">&times;</button>
+  <button type="button" class="dlg_close" aria-label="Schliessen" data-i18n-label="project.close.label">&times;</button>
   <div class="dlg_inner">
-    <div class="dlg_head"><span class="dlg_num">01</span><span class="dlg_role" data-en="Sub-project lead">Teilprojektleitung</span></div>
-    <h3 id="projekt-1-title" data-en="ERP migration to Business Central">ERP-Umstellung auf Business Central</h3>
-    <h4 data-en="Background">Ausgangslage</h4>
-    <p data-en="Microsoft Navision (NAV) had reached the end of its life cycle: there were no more updates, and changes or maintenance were hardly possible any more. Transa Backpacking AG therefore migrated to Microsoft Dynamics 365 Business Central.">Microsoft Navision (NAV) hatte das Ende seines Lebenszyklus erreicht. Es gab keine Updates mehr und Anpassungen oder Wartung waren kaum noch möglich. Deshalb stellte Transa Backpacking AG auf Microsoft Dynamics 365 Business Central um.</p>
-    <h4 data-en="My role">Meine Rolle</h4>
-    <p data-en="Sub-project lead for the purchasing, merchandise management and logistics departments. Overall project management was with the internal IT department.">Teilprojektleitung für die Abteilungen Einkauf, Warenwirtschaft und Logistik. Die Gesamtprojektleitung lag bei der internen IT.</p>
-    <h4 data-en="Implementation">Umsetzung</h4>
+    <div class="dlg_head"><span class="dlg_num">01</span><span class="dlg_role" data-i18n="project.sub_project_lead">Teilprojektleitung</span></div>
+    <h3 id="projekt-1-title" data-i18n="project.erp_migration_to_business">ERP-Umstellung auf Business Central</h3>
+    <h4 data-i18n="project.background">Ausgangslage</h4>
+    <p data-i18n="project.microsoft_navision_nav_had">Microsoft Navision (NAV) hatte das Ende seines Lebenszyklus erreicht. Es gab keine Updates mehr und Anpassungen oder Wartung waren kaum noch möglich. Deshalb stellte Transa Backpacking AG auf Microsoft Dynamics 365 Business Central um.</p>
+    <h4 data-i18n="project.my_role">Meine Rolle</h4>
+    <p data-i18n="project.sub_project_lead_for">Teilprojektleitung für die Abteilungen Einkauf, Warenwirtschaft und Logistik. Die Gesamtprojektleitung lag bei der internen IT.</p>
+    <h4 data-i18n="project.implementation">Umsetzung</h4>
     <ul>
-      <li data-en="Gathered and analysed the business departments' requirements">Anforderungen der Fachbereiche aufgenommen und analysiert</li>
-      <li data-en="Standardised processes for purchasing, merchandise management and logistics">Prozesse für Einkauf, Warenwirtschaft und Logistik standardisiert</li>
-      <li data-en="Planned and carried out user acceptance tests (UAT)">User Acceptance Tests (UAT) geplant und durchgeführt</li>
-      <li data-en="Delivered training for purchasing and merchandise management">Schulungen für Einkauf und Warenwirtschaft durchgeführt</li>
-      <li data-en="Created training documentation for purchasing, merchandise management and logistics">Schulungsdokumentation für Einkauf, Warenwirtschaft und Logistik erstellt</li>
+      <li data-i18n="project.gathered_and_analysed_the">Anforderungen der Fachbereiche aufgenommen und analysiert</li>
+      <li data-i18n="project.standardised_processes_for_purchasing">Prozesse für Einkauf, Warenwirtschaft und Logistik standardisiert</li>
+      <li data-i18n="project.planned_and_carried_out">User Acceptance Tests (UAT) geplant und durchgeführt</li>
+      <li data-i18n="project.delivered_training_for_purchasing">Schulungen für Einkauf und Warenwirtschaft durchgeführt</li>
+      <li data-i18n="project.created_training_documentation_for">Schulungsdokumentation für Einkauf, Warenwirtschaft und Logistik erstellt</li>
     </ul>
-    <h4 data-en="Result">Ergebnis</h4>
-    <p data-en="Go-live in 2024 for around 40 users in purchasing, merchandise management and logistics. Today there are better tracking options, clearer views and more accurate inventory data – and Business Central calculates purchase suggestions automatically.">Go-live 2024 für rund 40 Benutzer:innen in Einkauf, Warenwirtschaft und Logistik. Heute stehen bessere Tracking-Möglichkeiten, übersichtlichere Ansichten und genauere Lagerhaltungsdaten zur Verfügung – und Business Central berechnet Bestellvorschläge automatisch.</p>
-    <ul class="dlg_tags"><li data-en="Requirements analysis">Anforderungsanalyse</li><li data-en="Process standardisation">Prozessstandardisierung</li><li data-en="UAT testing">UAT-Testing</li><li>Business Central</li></ul>
+    <h4 data-i18n="project.result">Ergebnis</h4>
+    <p data-i18n="project.go_live_in_2024">Go-live 2024 für rund 40 Benutzer:innen in Einkauf, Warenwirtschaft und Logistik. Heute stehen bessere Tracking-Möglichkeiten, übersichtlichere Ansichten und genauere Lagerhaltungsdaten zur Verfügung – und Business Central berechnet Bestellvorschläge automatisch.</p>
+    <ul class="dlg_tags"><li data-i18n="project.requirements_analysis">Anforderungsanalyse</li><li data-i18n="project.process_standardisation">Prozessstandardisierung</li><li data-i18n="project.uat_testing">UAT-Testing</li><li>Business Central</li></ul>
   </div>
 </dialog>
 
 <dialog class="project_dialog" id="projekt-2" aria-labelledby="projekt-2-title">
-  <button type="button" class="dlg_close" aria-label="Schliessen" data-en-label="Close">&times;</button>
+  <button type="button" class="dlg_close" aria-label="Schliessen" data-i18n-label="project.close.label">&times;</button>
   <div class="dlg_inner">
-    <div class="dlg_head"><span class="dlg_num">02</span><span class="dlg_role" data-en="Process Owner">Process Ownerin</span></div>
-    <h3 id="projekt-2-title" data-en="WMS interface to the logistics provider">WMS-Schnittstelle zum Lagerdienstleister</h3>
-    <h4 data-en="Background">Ausgangslage</h4>
-    <p data-en="Our external logistics provider introduced its own warehouse management system (WMS). To keep orders, goods receipts and deliveries running smoothly, the new system had to be connected to Microsoft Business Central.">Unser externer Lagerdienstleister führte ein eigenes Lagerverwaltungssystem (WMS) ein. Damit Bestellungen, Wareneingänge und Lieferungen weiterhin reibungslos laufen, musste das neue System an Microsoft Business Central angebunden werden.</p>
-    <h4 data-en="My role">Meine Rolle</h4>
-    <p data-en="As Process Owner, I was responsible for all functional and technical topics on the Business Central side. Project management was handled by another person.">Als Process Ownerin war ich für alle fachlichen und technischen Themen auf der Business-Central-Seite verantwortlich. Die Projektleitung lag bei einer anderen Person.</p>
-    <h4 data-en="Implementation">Umsetzung</h4>
+    <div class="dlg_head"><span class="dlg_num">02</span><span class="dlg_role" data-i18n="project.process_owner">Process Ownerin</span></div>
+    <h3 id="projekt-2-title" data-i18n="project.wms_interface_to_the">WMS-Schnittstelle zum Lagerdienstleister</h3>
+    <h4 data-i18n="project.background">Ausgangslage</h4>
+    <p data-i18n="project.our_external_logistics_provider">Unser externer Lagerdienstleister führte ein eigenes Lagerverwaltungssystem (WMS) ein. Damit Bestellungen, Wareneingänge und Lieferungen weiterhin reibungslos laufen, musste das neue System an Microsoft Business Central angebunden werden.</p>
+    <h4 data-i18n="project.my_role">Meine Rolle</h4>
+    <p data-i18n="project.as_process_owner_i">Als Process Ownerin war ich für alle fachlichen und technischen Themen auf der Business-Central-Seite verantwortlich. Die Projektleitung lag bei einer anderen Person.</p>
+    <h4 data-i18n="project.implementation">Umsetzung</h4>
     <ul>
-      <li data-en="Mapped existing processes together with the business departments">Bestehende Prozesse zusammen mit den Fachbereichen aufgenommen</li>
-      <li data-en="Adapted Business Central processes where required for the interface">Business-Central-Prozesse angepasst, wo es für die Schnittstelle nötig war</li>
-      <li data-en="Defined and implemented the necessary enhancements for the interface together with the external IT team">Notwendige Weiterentwicklungen für die Schnittstelle mit der externen IT definiert und umgesetzt</li>
-      <li data-en="Tested the interface">Schnittstelle getestet</li>
-      <li data-en="Trained staff on the new workflows">Mitarbeitende auf die neuen Abläufe geschult</li>
+      <li data-i18n="project.mapped_existing_processes_together">Bestehende Prozesse zusammen mit den Fachbereichen aufgenommen</li>
+      <li data-i18n="project.adapted_business_central_processes">Business-Central-Prozesse angepasst, wo es für die Schnittstelle nötig war</li>
+      <li data-i18n="project.defined_and_implemented_the">Notwendige Weiterentwicklungen für die Schnittstelle mit der externen IT definiert und umgesetzt</li>
+      <li data-i18n="project.tested_the_interface">Schnittstelle getestet</li>
+      <li data-i18n="project.trained_staff_on_the">Mitarbeitende auf die neuen Abläufe geschult</li>
     </ul>
-    <h4 data-en="Result">Ergebnis</h4>
-    <p data-en="Go-live in 2026. The warehouse now scans goods receipts directly against the delivered goods – previously, goods receipts had to be opened in full and lines that were not delivered had to be deleted beforehand. Picking is now route-optimised, using a system built for the needs of a warehouse rather than for retail. Because the WMS is hosted externally, no on-site infrastructure is needed and running costs are lower.">Go-live 2026. Das Lager scannt Wareneingänge jetzt direkt gegen die gelieferte Ware. Bisher mussten Wareneingänge komplett eröffnet und nicht gelieferte Zeilen vorgängig gelöscht werden. Gerüstet wird neu laufwegoptimiert, mit einem System, das auf die Bedürfnisse eines Lagers zugeschnitten ist statt auf den Detailhandel. Weil das WMS extern gehostet wird, braucht es keine eigene Infrastruktur vor Ort, und die laufenden Betriebskosten sinken.</p>
-    <ul class="dlg_tags"><li data-en="Process mapping">Prozessaufnahme</li><li data-en="BC process adaptation">Prozessanpassung BC</li><li data-en="Interfaces">Schnittstellen</li><li>Testing</li><li data-en="Training">Schulung</li></ul>
+    <h4 data-i18n="project.result">Ergebnis</h4>
+    <p data-i18n="project.go_live_in_2026">Go-live 2026. Das Lager scannt Wareneingänge jetzt direkt gegen die gelieferte Ware. Bisher mussten Wareneingänge komplett eröffnet und nicht gelieferte Zeilen vorgängig gelöscht werden. Gerüstet wird neu laufwegoptimiert, mit einem System, das auf die Bedürfnisse eines Lagers zugeschnitten ist statt auf den Detailhandel. Weil das WMS extern gehostet wird, braucht es keine eigene Infrastruktur vor Ort, und die laufenden Betriebskosten sinken.</p>
+    <ul class="dlg_tags"><li data-i18n="project.process_mapping">Prozessaufnahme</li><li data-i18n="project.bc_process_adaptation">Prozessanpassung BC</li><li data-i18n="project.interfaces">Schnittstellen</li><li>Testing</li><li data-i18n="project.training">Schulung</li></ul>
   </div>
 </dialog>
 
 <dialog class="project_dialog" id="projekt-3" aria-labelledby="projekt-3-title">
-  <button type="button" class="dlg_close" aria-label="Schliessen" data-en-label="Close">&times;</button>
+  <button type="button" class="dlg_close" aria-label="Schliessen" data-i18n-label="project.close.label">&times;</button>
   <div class="dlg_inner">
-    <div class="dlg_head"><span class="dlg_num">03</span><span class="dlg_role" data-en="Concept &amp; implementation">Konzept &amp; Umsetzung</span></div>
-    <h3 id="projekt-3-title" data-en="Clearance sale via MDE scanner instead of Excel list">Ausverkauf per MDE Scan-Gerät statt Excel-Liste</h3>
-    <h4 data-en="Background">Ausgangslage</h4>
-    <p data-en="Stores had to mark down clearance items manually: look up items in an Excel list, check whether the item was part of the clearance sale at all, enter the price and print the label. This was time-consuming and error-prone.">Die Filialen mussten Ausverkaufsware manuell rabattieren, Artikel in einer Excel-Liste suchen, prüfen, ob der Artikel überhaupt in den Ausverkauf kommt, den Preis eingeben und das Etikett drucken. Das war zeitaufwendig und fehleranfällig.</p>
-    <h4 data-en="Solution">Lösung</h4>
-    <p data-en="Staff now scan the EAN code with the MDE device. A beep instantly shows whether there is a clearance offer for the item, and the device displays the price to mark it down to.">Neu scannen die Mitarbeitenden den EAN-Code mit dem MDE-Gerät. Ein Signalton zeigt sofort, ob für den Artikel ein Ausverkaufsangebot existiert, und das Gerät zeigt gleich den Preis an, auf den rabattiert werden muss.</p>
-    <h4 data-en="The challenge">Die Herausforderung</h4>
-    <p data-en="At the time of preparation, the offers are not yet active in the system. I solved this via the offer name: when scanning, it shows whether the item is part of the clearance sale and at what price – even though the offer itself is not yet active.">Zum Zeitpunkt der Vorbereitung sind die Angebote im System noch nicht aktiv. Gelöst habe ich das über den Angebotsnamen. Er zeigt beim Scannen, ob der Artikel in den Ausverkauf kommt und zu welchem Preis, auch wenn das Angebot selbst noch nicht aktiv ist.</p>
-    <h4 data-en="Result">Ergebnis</h4>
-    <p data-en="In use in 12 stores. Staff no longer have to search through lists and see the correct clearance price directly on the device. This makes marking down faster and less error-prone.">Im Einsatz in 12 Filialen. Die Mitarbeitenden müssen nicht mehr in Listen suchen und sehen den korrekten Ausverkaufspreis direkt auf dem Gerät. Das macht das Rabattieren schneller und weniger fehleranfällig.</p>
-    <ul class="dlg_tags"><li data-en="MDE scanning">MDE-Scanning</li><li>Business Central</li><li data-en="Process automation">Prozessautomatisierung</li><li data-en="Store processes">Filialprozesse</li></ul>
+    <div class="dlg_head"><span class="dlg_num">03</span><span class="dlg_role" data-i18n="project.concept_implementation">Konzept &amp; Umsetzung</span></div>
+    <h3 id="projekt-3-title" data-i18n="project.clearance_sale_via_mde">Ausverkauf per MDE Scan-Gerät statt Excel-Liste</h3>
+    <h4 data-i18n="project.background">Ausgangslage</h4>
+    <p data-i18n="project.stores_had_to_mark">Die Filialen mussten Ausverkaufsware manuell rabattieren, Artikel in einer Excel-Liste suchen, prüfen, ob der Artikel überhaupt in den Ausverkauf kommt, den Preis eingeben und das Etikett drucken. Das war zeitaufwendig und fehleranfällig.</p>
+    <h4 data-i18n="project.solution">Lösung</h4>
+    <p data-i18n="project.staff_now_scan_the">Neu scannen die Mitarbeitenden den EAN-Code mit dem MDE-Gerät. Ein Signalton zeigt sofort, ob für den Artikel ein Ausverkaufsangebot existiert, und das Gerät zeigt gleich den Preis an, auf den rabattiert werden muss.</p>
+    <h4 data-i18n="project.the_challenge">Die Herausforderung</h4>
+    <p data-i18n="project.at_the_time_of">Zum Zeitpunkt der Vorbereitung sind die Angebote im System noch nicht aktiv. Gelöst habe ich das über den Angebotsnamen. Er zeigt beim Scannen, ob der Artikel in den Ausverkauf kommt und zu welchem Preis, auch wenn das Angebot selbst noch nicht aktiv ist.</p>
+    <h4 data-i18n="project.result">Ergebnis</h4>
+    <p data-i18n="project.in_use_in_12">Im Einsatz in 12 Filialen. Die Mitarbeitenden müssen nicht mehr in Listen suchen und sehen den korrekten Ausverkaufspreis direkt auf dem Gerät. Das macht das Rabattieren schneller und weniger fehleranfällig.</p>
+    <ul class="dlg_tags"><li data-i18n="project.mde_scanning">MDE-Scanning</li><li>Business Central</li><li data-i18n="project.process_automation">Prozessautomatisierung</li><li data-i18n="project.store_processes">Filialprozesse</li></ul>
   </div>
 </dialog>
 
 <dialog class="project_dialog" id="projekt-4" aria-labelledby="projekt-4-title">
-  <button type="button" class="dlg_close" aria-label="Schliessen" data-en-label="Close">&times;</button>
+  <button type="button" class="dlg_close" aria-label="Schliessen" data-i18n-label="project.close.label">&times;</button>
   <div class="dlg_inner">
-    <div class="dlg_head"><span class="dlg_num">04</span><span class="dlg_role" data-en="Concept &amp; implementation">Konzept &amp; Umsetzung</span></div>
-    <h3 id="projekt-4-title" data-en="Requesting reorder points via MDE scanner">Meldebestände per MDE Scan-Gerät anfragen</h3>
-    <h4 data-en="Background">Ausgangslage</h4>
-    <p data-en="If store staff wanted to increase the reorder point of an item, they had to call purchasing. This cost both sides time, and individual requests could get lost.">Wollten Filialmitarbeitende auf der Verkaufsfläche den Meldebestand eines Artikels erhöhen, mussten sie den Einkauf anrufen. Das kostete beide Seiten Zeit, und einzelne Anfragen konnten untergehen.</p>
-    <h4 data-en="Solution">Lösung</h4>
+    <div class="dlg_head"><span class="dlg_num">04</span><span class="dlg_role" data-i18n="project.concept_implementation">Konzept &amp; Umsetzung</span></div>
+    <h3 id="projekt-4-title" data-i18n="project.requesting_reorder_points_via">Meldebestände per MDE Scan-Gerät anfragen</h3>
+    <h4 data-i18n="project.background">Ausgangslage</h4>
+    <p data-i18n="project.if_store_staff_wanted">Wollten Filialmitarbeitende auf der Verkaufsfläche den Meldebestand eines Artikels erhöhen, mussten sie den Einkauf anrufen. Das kostete beide Seiten Zeit, und einzelne Anfragen konnten untergehen.</p>
+    <h4 data-i18n="project.solution">Lösung</h4>
     <ul>
-      <li data-en="Staff scan the EAN code with the MDE device and enter the desired reorder point.">Die Mitarbeitenden scannen den EAN-Code mit dem MDE-Gerät und geben den gewünschten Meldebestand ein.</li>
-      <li data-en="The request appears directly in a tile in Business Central for purchasing, showing which store wants which stock level.">Im Einkauf erscheint die Anfrage direkt in einer Kachel in Business Central mit der Information, welche Filiale welchen Bestand möchte.</li>
-      <li data-en="Buyers review the request and approve or reject it.">Die Einkäufer:innen prüfen die Anfrage und geben sie frei oder lehnen sie ab.</li>
+      <li data-i18n="project.staff_scan_the_ean">Die Mitarbeitenden scannen den EAN-Code mit dem MDE-Gerät und geben den gewünschten Meldebestand ein.</li>
+      <li data-i18n="project.the_request_appears_directly">Im Einkauf erscheint die Anfrage direkt in einer Kachel in Business Central mit der Information, welche Filiale welchen Bestand möchte.</li>
+      <li data-i18n="project.buyers_review_the_request">Die Einkäufer:innen prüfen die Anfrage und geben sie frei oder lehnen sie ab.</li>
     </ul>
-    <h4 data-en="Result">Ergebnis</h4>
-    <p data-en="Phone calls are no longer needed. Especially at the start and end of a season and during the Christmas business, every store submits many requests – individually for each size and colour. Every request is traceable: who requested an increase and when, and who approved it. This data is also available for reporting.">Die Telefonanrufe sind weggefallen. Gerade zum Saisonstart, zum Saisonende und im Weihnachtsgeschäft übermittelt jede Filiale viele Anfragen, einzeln pro Grösse und Farbe. Jede Anfrage ist nun nachvollziehbar, wer wann eine Erhöhung angefragt und wer sie freigegeben hat. Diese Daten stehen auch für Auswertungen zur Verfügung.</p>
-    <ul class="dlg_tags"><li data-en="MDE scanning">MDE-Scanning</li><li>Business Central</li><li data-en="Approval workflow">Freigabe-Workflow</li><li data-en="Store &amp; purchasing">Filiale &amp; Einkauf</li></ul>
+    <h4 data-i18n="project.result">Ergebnis</h4>
+    <p data-i18n="project.phone_calls_are_no">Die Telefonanrufe sind weggefallen. Gerade zum Saisonstart, zum Saisonende und im Weihnachtsgeschäft übermittelt jede Filiale viele Anfragen, einzeln pro Grösse und Farbe. Jede Anfrage ist nun nachvollziehbar, wer wann eine Erhöhung angefragt und wer sie freigegeben hat. Diese Daten stehen auch für Auswertungen zur Verfügung.</p>
+    <ul class="dlg_tags"><li data-i18n="project.mde_scanning">MDE-Scanning</li><li>Business Central</li><li data-i18n="project.approval_workflow">Freigabe-Workflow</li><li data-i18n="project.store_purchasing">Filiale &amp; Einkauf</li></ul>
   </div>
 </dialog>
 
 <!-- Hobbies -->
 <section class="boxes" id="hobbies">
   <div class="container">
-    <h4 class="sml_abs_title reveal" data-en="Beyond work">Freizeit</h4>
-    <h2 class="section_title reveal" data-en="Hobbies">Hobbys</h2>
+    <h4 class="sml_abs_title reveal" data-i18n="hobbies.beyond_work">Freizeit</h4>
+    <h2 class="section_title reveal" data-i18n="hobbies.hobbies">Hobbys</h2>
     <div class="hobbies">
-      <div class="hobby reveal"><img class="hobby_icon" src="nahen.png" alt=""><h3 data-en="Sewing">Nähen</h3><p data-en="I'm passionate about sewing. It combines creativity and precision, and at the end I can hold the result in my hands.">Ich nähe leidenschaftlich gern. Es verbindet Kreativität und Präzision, und am Ende halte ich das Ergebnis in den Händen.</p></div>
-      <div class="hobby reveal"><img class="hobby_icon" src="dachzelt.png" alt=""><h3 data-en="Rooftop tent travel">Reisen mit dem Dachzelt</h3><p data-en="Travelling with my rooftop tent, I enjoy nature and discover beautiful landscapes.">Auf Reisen mit dem Dachzelt geniesse ich die Natur und entdecke wunderschöne Landschaften.</p></div>
-      <div class="hobby reveal"><img class="hobby_icon" src="skifahrer.png" alt=""><h3 data-en="Skiing">Skifahren</h3><p data-en="Skiing takes me to the mountains, where I enjoy the fresh air and the stunning views.">Beim Skifahren bin ich in den Bergen, geniesse die frische Luft und die herrliche Aussicht.</p></div>
+      <div class="hobby reveal"><img class="hobby_icon" src="nahen.png" alt=""><h3 data-i18n="hobbies.sewing">Nähen</h3><p data-i18n="hobbies.im_passionate_about_sewing">Ich nähe leidenschaftlich gern. Es verbindet Kreativität und Präzision, und am Ende halte ich das Ergebnis in den Händen.</p></div>
+      <div class="hobby reveal"><img class="hobby_icon" src="dachzelt.png" alt=""><h3 data-i18n="hobbies.rooftop_tent_travel">Reisen mit dem Dachzelt</h3><p data-i18n="hobbies.travelling_with_my_rooftop">Auf Reisen mit dem Dachzelt geniesse ich die Natur und entdecke wunderschöne Landschaften.</p></div>
+      <div class="hobby reveal"><img class="hobby_icon" src="skifahrer.png" alt=""><h3 data-i18n="hobbies.skiing">Skifahren</h3><p data-i18n="hobbies.skiing_takes_me_to">Beim Skifahren bin ich in den Bergen, geniesse die frische Luft und die herrliche Aussicht.</p></div>
     </div>
   </div>
 </section>
@@ -430,41 +431,41 @@
 <section class="boxes contact" id="contact">
   <div class="container two_cols">
     <div class="reveal">
-      <h4 class="sml_abs_title" data-en="Contact">Kontakt</h4>
-      <h2 class="section_title" data-en="Get in touch">Kontakt aufnehmen</h2>
-      <p data-en="I'm open to new challenges – feel free to send me a message.">Ich bin offen für neue Herausforderungen – schreiben Sie mir gerne eine Nachricht.</p>
+      <h4 class="sml_abs_title" data-i18n="contact.contact">Kontakt</h4>
+      <h2 class="section_title" data-i18n="contact.get_in_touch">Kontakt aufnehmen</h2>
+      <p data-i18n="contact.im_open_to_new">Ich bin offen für neue Herausforderungen – schreiben Sie mir gerne eine Nachricht.</p>
 
       <!-- Contact form: validation and sending in form.js (Web3Forms) -->
       <form class="contact_form" id="contact_form" novalidate>
         <div class="form_row">
           <div class="form_field">
-            <label for="cf_name"><span data-en="Name">Name</span> <span class="req" aria-hidden="true">*</span></label>
+            <label for="cf_name"><span data-i18n="contact.name">Name</span> <span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="cf_name" name="name" autocomplete="name" required aria-describedby="cf_name_error">
             <p class="form_error" id="cf_name_error" aria-live="polite"></p>
           </div>
           <div class="form_field">
-            <label for="cf_email"><span data-en="E-mail">E-Mail</span> <span class="req" aria-hidden="true">*</span></label>
+            <label for="cf_email"><span data-i18n="contact.e_mail">E-Mail</span> <span class="req" aria-hidden="true">*</span></label>
             <input type="email" id="cf_email" name="email" autocomplete="email" inputmode="email" required aria-describedby="cf_email_error">
             <p class="form_error" id="cf_email_error" aria-live="polite"></p>
           </div>
         </div>
         <div class="form_field">
-          <label for="cf_subject"><span data-en="Subject">Betreff</span> <span class="opt" data-en="(optional)">(optional)</span></label>
+          <label for="cf_subject"><span data-i18n="contact.subject">Betreff</span> <span class="opt" data-i18n="contact.optional">(optional)</span></label>
           <input type="text" id="cf_subject" name="subject">
         </div>
         <div class="form_field">
-          <label for="cf_message"><span data-en="Message">Nachricht</span> <span class="req" aria-hidden="true">*</span></label>
+          <label for="cf_message"><span data-i18n="contact.message">Nachricht</span> <span class="req" aria-hidden="true">*</span></label>
           <textarea id="cf_message" name="message" rows="5" required aria-describedby="cf_message_error"></textarea>
           <p class="form_error" id="cf_message_error" aria-live="polite"></p>
         </div>
         <!-- honeypot against spam bots: hidden from visitors and screen readers -->
         <input type="checkbox" name="botcheck" class="form_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn btn-light form_submit" data-en="Send message">Nachricht senden</button>
+        <button type="submit" class="btn btn-light form_submit" data-i18n="contact.send_message">Nachricht senden</button>
         <p class="form_status" id="form_status" role="status" aria-live="polite"></p>
       </form>
     </div>
     <ul class="contact_list reveal">
-      <li><span data-en="E-mail">E-Mail</span><a href="mailto:jasmin.marti89@gmail.com">jasmin.marti89@gmail.com</a></li>
+      <li><span data-i18n="contact.e_mail">E-Mail</span><a href="mailto:jasmin.marti89@gmail.com">jasmin.marti89@gmail.com</a></li>
       <li><span>GitHub</span><a href="https://github.com/jasminmarti89-ops">github.com/jasminmarti89-ops</a></li>
     </ul>
   </div>
@@ -476,12 +477,12 @@
 <footer class="footer_end">
   <div class="container">
     <span>&copy; 2026 Jasmin Marti</span>
-    <span class="credits"><a href="https://www.flaticon.com/de/kostenlose-icons/ski" title="Icons" data-en="Icons by Magnific – Flaticon">Icons von Magnific – Flaticon</a></span>
+    <span class="credits"><a href="https://www.flaticon.com/de/kostenlose-icons/ski" title="Icons" data-i18n="footer.icons_by_magnific_flaticon">Icons von Magnific – Flaticon</a></span>
   </div>
 </footer>
 
 <!-- Up Arrow -->
-<a href="#top" class="up_block" id="up_block" aria-label="Nach oben" data-en-label="Back to top">
+<a href="#top" class="up_block" id="up_block" aria-label="Nach oben" data-i18n-label="footer.back_to_top.label">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
 </a>
 

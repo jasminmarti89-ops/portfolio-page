@@ -256,13 +256,9 @@ p { margin: 0 0 1em; }
 /* ---------- Stations map (Leaflet) ---------- */
 .map_stats { color: var(--muted); margin-bottom: 20px; }
 .map_filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-/* each filter shows a coloured dot in the colour of its markers (same colours as in map.js) */
+/* each filter shows a coloured dot in the colour of its markers; map.js sets --dot from the group colours in stationen.json */
 .map_filter { --dot: var(--accent-soft); display: inline-flex; align-items: center; gap: 8px; padding: 0.45em 1.1em; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font: 400 0.85rem 'Open Sans', sans-serif; color: var(--dark); cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 .map_filter::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
-.map_filter[data-filter="trip2014"] { --dot: #9b6b5a; }
-.map_filter[data-filter="trip2018"] { --dot: #5b7f95; }
-.map_filter[data-filter="language"] { --dot: #c0a094; }
-.map_filter[data-filter="home"] { --dot: #292929; }
 .map_filter:hover { border-color: var(--accent-soft); }
 .map_filter.active { background: var(--dark); border-color: var(--dark); color: var(--white); }
 .map_filter.active[data-filter="home"]::before { box-shadow: 0 0 0 1px var(--white); }

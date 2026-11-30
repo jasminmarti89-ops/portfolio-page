@@ -20,37 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const submitBtn = form.querySelector('.form_submit');
   const statusEl = document.getElementById('form_status');
 
-  const TEXT = {
-    de: {
-      nameMissing: 'Bitte geben Sie Ihren Namen ein.',
-      nameShort: 'Der Name ist zu kurz.',
-      emailMissing: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
-      emailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein (z. B. name@firma.ch).',
-      messageMissing: 'Bitte schreiben Sie eine Nachricht.',
-      suggest: 'Meinten Sie',
-      sending: 'Wird gesendet …',
-      send: 'Nachricht senden',
-      success: 'Vielen Dank! Ihre Nachricht wurde gesendet. Ich melde mich so bald wie möglich.',
-      error: 'Die Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie direkt an jasmin.marti89@gmail.com.',
-      notConfigured: 'Das Formular ist noch nicht eingerichtet. Bitte schreiben Sie direkt an jasmin.marti89@gmail.com.',
-      fixErrors: 'Bitte korrigieren Sie die markierten Felder.'
-    },
-    en: {
-      nameMissing: 'Please enter your name.',
-      nameShort: 'The name is too short.',
-      emailMissing: 'Please enter your e-mail address.',
-      emailInvalid: 'Please enter a valid e-mail address (e.g. name@company.com).',
-      messageMissing: 'Please write a message.',
-      suggest: 'Did you mean',
-      sending: 'Sending …',
-      send: 'Send message',
-      success: 'Thank you! Your message has been sent. I will get back to you as soon as possible.',
-      error: 'Unfortunately the message could not be sent. Please try again later or write directly to jasmin.marti89@gmail.com.',
-      notConfigured: 'The form is not set up yet. Please write directly to jasmin.marti89@gmail.com.',
-      fixErrors: 'Please correct the highlighted fields.'
-    }
-  };
-  const t = () => TEXT[document.documentElement.lang === 'en' ? 'en' : 'de'];
+  // all messages come from translations.js (keys "form.…"), in the current language
+  const t = (key) => i18n.t('form.' + key);
 
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const COMMON_DOMAINS = ['gmail.com', 'googlemail.com', 'gmx.ch', 'gmx.net', 'gmx.de', 'bluewin.ch', 'hotmail.com', 'hotmail.ch',
@@ -102,13 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = errorEl(field);
     el.textContent = '';
     if (result) {
-      const msg = t()[result[0]];
-      el.textContent = typeof msg === 'function' ? msg(result[1]) : msg;
+      el.textContent = t(result[0]);
     } else if (key === 'email') {
       const suggestion = suggestEmail(value);
       if (suggestion) {
         // offer the correction as a button; one click takes it over
-        el.append(t().suggest + ' ');
+        el.append(t('suggest') + ' ');
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'form_suggest';
@@ -142,18 +112,18 @@ document.addEventListener('DOMContentLoaded', () => {
     Object.keys(fields).forEach((key) => { touched[key] = true; });
     const valid = Object.keys(fields).map(showFieldState);
     if (valid.includes(false)) {
-      setStatus('error', t().fixErrors);
+      setStatus('error', t('fixErrors'));
       fields[Object.keys(fields)[valid.indexOf(false)]].focus();
       return;
     }
 
     if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
-      setStatus('error', t().notConfigured);
+      setStatus('error', t('notConfigured'));
       return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = t().sending;
+    submitBtn.textContent = t('sending');
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -171,19 +141,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!response.ok || !result.success) throw new Error(result.message || response.status);
       form.reset();
       Object.keys(touched).forEach((key) => delete touched[key]);
-      setStatus('success', t().success);
+      setStatus('success', t('success'));
     } catch (err) {
-      setStatus('error', t().error);
+      setStatus('error', t('error'));
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = t().send;
+      submitBtn.textContent = t('send');
     }
   });
 
   // language switch: re-render the visible messages in the new language
   document.addEventListener('langchange', () => {
     Object.keys(fields).forEach((key) => { if (touched[key]) showFieldState(key); });
-    if (!submitBtn.disabled) submitBtn.textContent = t().send;
+    if (!submitBtn.disabled) submitBtn.textContent = t('send');
     setStatus('', '');
   });
 });

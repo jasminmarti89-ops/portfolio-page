@@ -7,6 +7,21 @@
 // Lets the CSS hide sections until they fade in. Without JavaScript all content stays visible.
 document.documentElement.classList.add('js');
 
+// ---------- Translations (texts live in translations.js) ----------
+// i18n.t('form.send') returns the text in the current language; {name} placeholders are filled from params.
+// map.js and form.js use it too.
+window.i18n = (() => {
+  const T = window.TRANSLATIONS || { page: {}, ui: { de: {}, en: {} } };
+  return {
+    lang: 'de',
+    page: (key) => T.page[key],
+    t(key, params = {}) {
+      const text = T.ui[this.lang][key] ?? T.ui.de[key] ?? key;
+      return text.replace(/\{(\w+)\}/g, (m, name) => (name in params ? params[name] : m));
+    }
+  };
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('header');
   const menuBtn = document.getElementById('menu_btn');
@@ -14,40 +29,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const langSwitch = document.getElementById('lang_switch');
 
   // ---------- Language (DE / EN) ----------
-  // German is written in the HTML; elements with data-en carry the English text right next to it.
-  // data-en       -> text of the element
-  // data-en-label -> aria-label (read by screen readers)
-  // data-en-alt   -> alt text of an image
-  const META = {
-    de: { title: 'Jasmin Marti – Portfolio', description: 'Portfolio und Lebenslauf von Jasmin Marti', menuOpen: 'Menü öffnen', menuClose: 'Menü schliessen', switchTo: 'Switch to English' },
-    en: { title: 'Jasmin Marti – Portfolio', description: 'Portfolio and CV of Jasmin Marti', menuOpen: 'Open menu', menuClose: 'Close menu', switchTo: 'Auf Deutsch wechseln' }
-  };
-  let lang = 'de';
+  // German is written in the HTML. Elements with a translation key get the English text from translations.js:
+  // data-i18n       -> text of the element
+  // data-i18n-label -> aria-label (read by screen readers)
+  // data-i18n-alt   -> alt text of an image
+  // The German original is remembered on the element the first time, so switching back needs no second copy.
+  function translate(selector, attr, read, write) {
+    document.querySelectorAll(selector).forEach((el) => {
+      if (el.dataset[attr + 'De'] === undefined) el.dataset[attr + 'De'] = read(el);
+      const en = i18n.page(el.dataset[attr]);
+      write(el, i18n.lang === 'en' && en !== undefined ? en : el.dataset[attr + 'De']);
+    });
+  }
 
   function setLang(next) {
-    lang = next;
+    i18n.lang = next;
     document.documentElement.lang = next;
-    document.querySelectorAll('[data-en]').forEach((el) => {
-      if (el.dataset.de === undefined) el.dataset.de = el.textContent;   // remember the German text once
-      el.textContent = next === 'en' ? el.dataset.en : el.dataset.de;
-    });
-    document.querySelectorAll('[data-en-label]').forEach((el) => {
-      if (el.dataset.deLabel === undefined) el.dataset.deLabel = el.getAttribute('aria-label');
-      el.setAttribute('aria-label', next === 'en' ? el.dataset.enLabel : el.dataset.deLabel);
-    });
-    document.querySelectorAll('[data-en-alt]').forEach((el) => {
-      if (el.dataset.deAlt === undefined) el.dataset.deAlt = el.alt;
-      el.alt = next === 'en' ? el.dataset.enAlt : el.dataset.deAlt;
-    });
-    document.title = META[next].title;
-    document.querySelector('meta[name="description"]').setAttribute('content', META[next].description);
-    menuBtn.setAttribute('aria-label', header.classList.contains('open') ? META[next].menuClose : META[next].menuOpen);
-    langSwitch.setAttribute('aria-label', META[next].switchTo);
+    translate('[data-i18n]', 'i18n', (el) => el.textContent, (el, v) => { el.textContent = v; });
+    translate('[data-i18n-label]', 'i18nLabel', (el) => el.getAttribute('aria-label'), (el, v) => el.setAttribute('aria-label', v));
+    translate('[data-i18n-alt]', 'i18nAlt', (el) => el.alt, (el, v) => { el.alt = v; });
+    document.title = i18n.t('meta.title');
+    document.querySelector('meta[name="description"]').setAttribute('content', i18n.t('meta.description'));
+    menuBtn.setAttribute('aria-label', i18n.t(header.classList.contains('open') ? 'menu.close' : 'menu.open'));
+    langSwitch.setAttribute('aria-label', i18n.t('lang.switch'));
     langSwitch.querySelectorAll('[data-lang]').forEach((s) => s.classList.toggle('active', s.dataset.lang === next));
     try { localStorage.setItem('lang', next); } catch (e) { /* storage blocked: language is simply not remembered */ }
-    document.dispatchEvent(new CustomEvent('langchange', { detail: next }));   // map.js updates its texts
+    document.dispatchEvent(new CustomEvent('langchange', { detail: next }));   // map.js and form.js update their texts
   }
-  langSwitch.addEventListener('click', () => setLang(lang === 'de' ? 'en' : 'de'));
+  langSwitch.addEventListener('click', () => setLang(i18n.lang === 'de' ? 'en' : 'de'));
   let saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
   setLang(saved === 'en' ? 'en' : 'de');
@@ -56,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function setMenu(open) {
     header.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.setAttribute('aria-label', open ? META[lang].menuClose : META[lang].menuOpen);
+    menuBtn.setAttribute('aria-label', i18n.t(open ? 'menu.close' : 'menu.open'));
     document.body.style.overflow = open ? 'hidden' : '';
   }
   menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('open')));
